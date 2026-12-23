@@ -1,0 +1,37 @@
+REFERENCE mesh grid (87, 301), map (1740, 6020), ink 0.1856, blank 0.1563
+MESH a211_t00: grid (87, 300), render 1740x6000, sampled 549475 px, matched within 6 voxels 1.000, his ink share there 0.2205
+   a211_t00__b43__d+0.tif                   r -0.015  >=128 ink/blank 0.058/0.003  >=170 0.010/0.000  >=200 ink 0.0006  auc 0.565
+   a211_t00__b43__d+0_reverse.tif           r +0.403  >=128 ink/blank 0.285/0.010  >=170 0.103/0.000  >=200 ink 0.0089  auc 0.763
+   a211_t00__base__d+0.tif                  r -0.011  >=128 ink/blank 0.043/0.007  >=170 0.005/0.000  >=200 ink 0.0000  auc 0.711
+   a211_t00__base__d+0_reverse.tif          r +0.387  >=128 ink/blank 0.253/0.018  >=170 0.089/0.001  >=200 ink 0.0067  auc 0.775
+   a211_t00__ctls03000__d+0.tif             r +0.011  >=128 ink/blank 0.089/0.039  >=170 0.013/0.009  >=200 ink 0.0003  auc 0.665
+   a211_t00__ctls03000__d+0_reverse.tif     r +0.372  >=128 ink/blank 0.308/0.037  >=170 0.133/0.004  >=200 ink 0.0093  auc 0.749
+   a211_t00__rots03000__d+0.tif             r +0.012  >=128 ink/blank 0.090/0.012  >=170 0.013/0.000  >=200 ink 0.0000  auc 0.630
+   a211_t00__rots03000__d+0_reverse.tif     r +0.410  >=128 ink/blank 0.381/0.005  >=170 0.197/0.000  >=200 ink 0.0251  auc 0.814
+MESH a211_t15: grid (143, 304), render 2860x6080, sampled 547950 px, matched within 6 voxels 1.000, his ink share there 0.2209
+   a211_t15__b43__d+0.tif                   r +0.022  >=128 ink/blank 0.127/0.020  >=170 0.023/0.014  >=200 ink 0.0000  auc 0.688
+   a211_t15__b43__d+0_reverse.tif           r +0.361  >=128 ink/blank 0.383/0.031  >=170 0.172/0.005  >=200 ink 0.0196  auc 0.809
+   a211_t15__base__d+0.tif                  r +0.026  >=128 ink/blank 0.108/0.006  >=170 0.019/0.001  >=200 ink 0.0003  auc 0.700
+   a211_t15__base__d+0_reverse.tif          r +0.363  >=128 ink/blank 0.368/0.030  >=170 0.165/0.000  >=200 ink 0.0173  auc 0.824
+   a211_t15__ctls03000__d+0.tif             r +0.045  >=128 ink/blank 0.171/0.018  >=170 0.039/0.002  >=200 ink 0.0006  auc 0.696
+   a211_t15__ctls03000__d+0_reverse.tif     r +0.321  >=128 ink/blank 0.390/0.047  >=170 0.191/0.010  >=200 ink 0.0206  auc 0.777
+   a211_t15__rots03000__d+0.tif             r +0.048  >=128 ink/blank 0.129/0.020  >=170 0.026/0.000  >=200 ink 0.0000  auc 0.712
+   a211_t15__rots03000__d+0_reverse.tif     r +0.377  >=128 ink/blank 0.417/0.010  >=170 0.217/0.000  >=200 ink 0.0313  auc 0.837
+MESH a211_t30: grid (208, 290), render 4160x5800, sampled 546525 px, matched within 6 voxels 1.000, his ink share there 0.2213
+   a211_t30__b43__d+0.tif                   r +0.037  >=128 ink/blank 0.352/0.038  >=170 0.091/0.000  >=200 ink 0.0016  auc 0.767
+   a211_t30__b43__d+0_reverse.tif           r +0.261  >=128 ink/blank 0.590/0.061  >=170 0.299/0.019  >=200 ink 0.0253  auc 0.867
+   a211_t30__base__d+0.tif                  r +0.021  >=128 ink/blank 0.285/0.013  >=170 0.065/0.000  >=200 ink 0.0023  auc 0.835
+   a211_t30__base__d+0_reverse.tif          r +0.248  >=128 ink/blank 0.565/0.061  >=170 0.293/0.012  >=200 ink 0.0233  auc 0.889
+   a211_t30__ctls03000__d+0.tif             r +0.049  >=128 ink/blank 0.394/0.046  >=170 0.119/0.000  >=200 ink 0.0040  auc 0.795
+   a211_t30__ctls03000__d+0_reverse.tif     r +0.218  >=128 ink/blank 0.586/0.078  >=170 0.316/0.015  >=200 ink 0.0242  auc 0.856
+   a211_t30__rots03000__d+0.tif             r +0.040  >=128 ink/blank 0.185/0.007  >=170 0.037/0.000  >=200 ink 0.0004  auc 0.784
+   a211_t30__rots03000__d+0_reverse.tif     r +0.369  >=128 ink/blank 0.499/0.019  >=170 0.269/0.000  >=200 ink 0.0329  auc 0.863
+MESH a211_t45: grid (257, 260), render 5140x5200, sampled 546400 px, matched within 6 voxels 1.000, his ink share there 0.2213
+   a211_t45__b43__d+0.tif                   r +0.032  >=128 ink/blank 0.430/0.085  >=170 0.130/0.000  >=200 ink 0.0020  auc 0.765
+   a211_t45__b43__d+0_reverse.tif           r +0.208  >=128 ink/blank 0.654/0.192  >=170 0.333/0.035  >=200 ink 0.0194  auc 0.805
+   a211_t45__base__d+0.tif                  r -0.009  >=128 ink/blank 0.373/0.139  >=170 0.099/0.002  >=200 ink 0.0018  auc 0.757
+   a211_t45__base__d+0_reverse.tif          r +0.224  >=128 ink/blank 0.608/0.107  >=170 0.319/0.014  >=200 ink 0.0226  auc 0.845
+   a211_t45__ctls03000__d+0.tif             r -0.001  >=128 ink/blank 0.436/0.252  >=170 0.143/0.038  >=200 ink 0.0055  auc 0.678
+   a211_t45__ctls03000__d+0_reverse.tif     r +0.188  >=128 ink/blank 0.627/0.171  >=170 0.337/0.031  >=200 ink 0.0235  auc 0.798
+   a211_t45__rots03000__d+0.tif             r +0.033  >=128 ink/blank 0.232/0.058  >=170 0.042/0.000  >=200 ink 0.0001  auc 0.741
+   a211_t45__rots03000__d+0_reverse.tif     r +0.373  >=128 ink/blank 0.543/0.005  >=170 0.301/0.002  >=200 ink 0.0281  auc 0.884

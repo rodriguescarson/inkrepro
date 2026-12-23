@@ -1,0 +1,51 @@
+diff --git a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+index d72ece9..214efec 100644
+--- a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
++++ b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+@@ -38,6 +38,8 @@ from vesuvius.models.augmentation.transforms.spatial.low_resolution import (
+ )
+ from vesuvius.models.augmentation.transforms.spatial.mirroring import MirrorTransform
+ from vesuvius.models.augmentation.transforms.spatial.rot90 import Rot90Transform
++from vesuvius.models.augmentation.transforms.spatial.spatial import SpatialTransform
++import os as _fl_os
+ from vesuvius.models.augmentation.transforms.spatial.transpose import (
+     TransposeAxesTransform,
+ )
+@@ -54,6 +56,19 @@ NATIVE_CROP_TRANSLATION_MAX_AXES = 2
+ NATIVE_CROP_TRANSLATION_MAX_ATTEMPTS = 24
+ 
+ 
++
++def _fl_any_angle(patch_size):
++    """FL_ANY_ANGLE=p: with probability p turn a 3D patch in its own plane by a uniform angle in [-45, 45] degrees.
++    The quarter turns that follow make that every angle. Labels and masks turn with the image (nearest neighbour);
++    what falls outside the source patch is zero in the image and in the supervision mask."""
++    p = float(_fl_os.environ.get("FL_ANY_ANGLE", "0") or 0)
++    if p <= 0 or len(patch_size) != 3:
++        return []
++    return [SpatialTransform(patch_size=tuple(int(v) for v in patch_size), patch_center_dist_from_border=0, random_crop=False,
++                             p_elastic_deform=0, p_rotation=p, rotation=(-np.pi / 4, np.pi / 4), p_scaling=0,
++                             bg_style_seg_sampling=False, mode_seg="nearest", allowed_rotation_axes=(0,))]
++
++
+ def _mirror_axes(dimension: int) -> tuple[int, ...]:
+     if dimension == 2:
+         return 0, 1
+@@ -84,7 +99,7 @@ def create_spatial_only_transforms(
+ ) -> ComposeTransforms:
+     """Create label-safe flips and rotations without intensity edits."""
+     dimension = len(patch_size)
+-    transforms = [MirrorTransform(allowed_axes=_mirror_axes(dimension))]
++    transforms = _fl_any_angle(patch_size) + [MirrorTransform(allowed_axes=_mirror_axes(dimension))]
+     allowed = _rotation_axes(patch_size, rotation_axes)
+     if allowed is not None:
+         transforms.append(
+@@ -146,7 +161,7 @@ def create_default_training_transforms(
+     dimension = len(patch_size)
+     if dimension not in (2, 3):
+         raise ValueError(f"Invalid patch size dimension: {dimension}. Expected 2 or 3")
+-    transforms = []
++    transforms = _fl_any_angle(patch_size)
+     transpose_axes: set[int] = set()
+     if dimension == 3:
+         for axis_a, axis_b in ((0, 1), (0, 2), (1, 2)):
