@@ -1,0 +1,128 @@
+diff -ruN a/vesuvius/docs/ink_detection.md b/vesuvius/docs/ink_detection.md
+--- a/vesuvius/docs/ink_detection.md	2026-12-23 20:14:20
++++ b/vesuvius/docs/ink_detection.md	2026-12-23 20:14:20
+@@ -333,7 +333,7 @@
+ | `patch_cache_filename` | Optional patch-index JSON path; otherwise the cache is under `out_dir`. |
+ | `volume_auth_json` | Optional HTTPS Basic-Auth JSON with `username` and `password`. Public Vesuvius S3 is opened anonymously. |
+ | `volume_cache_dir`, `volume_cache_max_gb` | Optional Zarr-3 compressed-chunk cache root and per-volume decimal-GB budget. |
+-| `augmentation_preset` | `default`, `spatial_only`, `spatial_intensity_no_clip`, or `none`. |
++| `augmentation_preset` | `default`, `default_any_angle`, `spatial_only`, `spatial_intensity_no_clip`, or `none`. `default_any_angle` is `default` with one transform ahead of it: with probability 0.7 a 3D patch is turned in its own plane by a uniform angle between -45 and +45 degrees, labels and masks with it. |
+ | `augmentation_rotation_axes` | Optional rotation-axis list. |
+ | `disable_augmentations` | Disable augmentation independently of the preset. |
+ | `flat_z_window_jitter` | Object with `enabled`, `window_depth`, `max_offset`, `probability`, and `padding: "forbidden"`. |
+diff -ruN a/vesuvius/src/vesuvius/ink_detection/config.py b/vesuvius/src/vesuvius/ink_detection/config.py
+--- a/vesuvius/src/vesuvius/ink_detection/config.py	2026-12-23 20:14:20
++++ b/vesuvius/src/vesuvius/ink_detection/config.py	2026-12-23 20:14:20
+@@ -471,14 +471,16 @@
+ 
+ @dataclass(frozen=True)
+ class AugmentationConfig:
+-    preset: Literal["default", "spatial_only", "spatial_intensity_no_clip", "none"] = "default"
++    preset: Literal[
++        "default", "default_any_angle", "spatial_only", "spatial_intensity_no_clip", "none"
++    ] = "default"
+     rotation_axes: tuple[int, ...] | None = None
+     disabled: bool = False
+ 
+     @classmethod
+     def from_mapping(cls, authored: Mapping[str, Any]) -> "AugmentationConfig":
+         preset = str(authored.get("augmentation_preset", "default")).strip().lower()
+-        allowed = {"default", "spatial_only", "spatial_intensity_no_clip", "none"}
++        allowed = {"default", "default_any_angle", "spatial_only", "spatial_intensity_no_clip", "none"}
+         if preset not in allowed:
+             raise ValueError(
+                 f"augmentation_preset must be one of {sorted(allowed)!r}, got {preset!r}"
+diff -ruN a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+--- a/vesuvius/src/vesuvius/ink_detection/data/augmentations.py	2026-12-23 20:14:20
++++ b/vesuvius/src/vesuvius/ink_detection/data/augmentations.py	2026-12-23 20:14:20
+@@ -14,6 +14,9 @@
+ NATIVE_CROP_TRANSLATION_MAX_AXES = 2
+ NATIVE_CROP_TRANSLATION_MAX_ATTEMPTS = 24
+ 
++ANY_ANGLE_PROBABILITY = 0.7
++ANY_ANGLE_MAX_DEGREES = 45.0
++
+ _TARGETS = {
+     "image": A.Image(),
+     "inklabels": A.Label(),
+@@ -56,6 +59,19 @@
+     ]
+ 
+ 
++def _any_angle(patch_size) -> list:
++    """Turn a 3D patch in its own plane by a uniform angle; the quarter turns that follow make that every angle."""
++    if len(patch_size) != 3 or patch_size[1] != patch_size[2]:
++        return []
++    return [
++        A.Affine(
++            degrees=A.Uniform(-ANY_ANGLE_MAX_DEGREES, ANY_ANGLE_MAX_DEGREES),
++            rotation_axes="z",
++            p=ANY_ANGLE_PROBABILITY,
++        )
++    ]
++
++
+ def _default(patch_size) -> tuple[list, list]:
+     """The default ink training transforms: those changing geometry, then the others."""
+     dimension = len(patch_size)
+@@ -129,6 +145,9 @@
+         return _spatial(patch_size, rotation_axes), _no_clip_intensity()
+     if preset == "default":
+         return _default(patch_size)
++    if preset == "default_any_angle":
++        geometric, photometric = _default(patch_size)
++        return _any_angle(patch_size) + geometric, photometric
+     raise ValueError(f"unknown augmentation preset {preset!r}")
+ 
+ 
+diff -ruN a/vesuvius/tests/ink_detection/test_numerical_foundation.py b/vesuvius/tests/ink_detection/test_numerical_foundation.py
+--- a/vesuvius/tests/ink_detection/test_numerical_foundation.py	2026-12-23 20:14:20
++++ b/vesuvius/tests/ink_detection/test_numerical_foundation.py	2026-12-23 20:14:20
+@@ -10,6 +10,7 @@
+ 
+ from vesuvius.ink_detection.data.augmentations import (
+     build_augmentations,
++    build_split_augmentations,
+     maybe_translate_crop_bbox,
+ )
+ from vesuvius.ink_detection.config import InkDataConfig, NormalizationConfig
+@@ -321,6 +322,39 @@
+     assert augmented["image"].shape == (1, 3, 8, 8)
+     assert augmented["image"].dtype == torch.float32
+     assert sorted(augmented["inklabels"].unique().tolist()) == [0.0, 1.0]
++
++
++def test_default_any_angle_turns_image_labels_and_mask_together():
++    names = lambda pipeline: [repr(t).split("(")[0] for t in pipeline.transforms]
++    base = build_augmentations("default", (17, 128, 128), rotation_axes=(0,))
++    turned = build_augmentations("default_any_angle", (17, 128, 128), rotation_axes=(0,))
++    assert names(turned) == ["Affine"] + names(base)
++    # Patches that are 2D, or not square in their own plane, keep the default graph.
++    for size in ((64, 64), (17, 96, 128)):
++        assert names(build_augmentations("default_any_angle", size, rotation_axes=None)) == names(
++            build_augmentations("default", size, rotation_axes=None)
++        )
++
++    geometric, _ = build_split_augmentations("default_any_angle", (17, 128, 128), rotation_axes=(0,))
++    yy, xx = np.mgrid[:128, :128]
++    bars = (((yy // 12) % 2 == 0) & (xx > 20) & (xx < 100)).astype(np.float32)
++    image = torch.from_numpy(np.repeat(bars[None], 17, axis=0)).unsqueeze(0)
++    sample = {"image": image, "inklabels": image.clone(), "supervision_mask": torch.ones_like(image)}
++    turned_some = 0
++    for seed in range(40):
++        out = geometric(sample, seed=seed)
++        assert out["image"].shape == image.shape
++        assert sorted(out["inklabels"].unique().tolist()) in ([0.0, 1.0], [0.0])
++        assert sorted(out["supervision_mask"].unique().tolist()) in ([0.0, 1.0], [1.0])
++        supervised = out["supervision_mask"] > 0.5
++        turned_some += int(not bool(supervised.all()))
++        # The label stays on the image wherever the patch is still supervised.
++        agree = ((out["image"] > 0.5) == (out["inklabels"] > 0.5))[supervised].float().mean().item()
++        assert agree > 0.97
++        # What a turn brings in from outside the source patch is unsupervised and empty.
++        assert float(out["inklabels"][~supervised].sum()) == 0.0
++        assert supervised.float().mean().item() > 0.6
++    assert turned_some >= 15
+ 
+ 
+ def test_native_crop_translation_preserves_supervised_fraction():

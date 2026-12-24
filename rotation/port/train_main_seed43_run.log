@@ -1,0 +1,212 @@
+[      1s] system: rc=0 1s :: Mem:              31           1          25           0           4          30 | Python 3.13.16
+[      1s] gpus 2 
+[     33s] apt: rc=0 33s ::  | /sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link
+[     34s] uv_install: rc=0 1s ::   uvx | everything's installed!
+[    110s] villa_clone: rc=0 76s :: ecd2c46e6d4c97efb8f18b3b1e0af4cb5f66e3ce
+[   1380s] uv_sync: rc=0 1270s ::  + xyzservices==2026.3.0 |  + yacs==0.1.8
+[   1385s] torch 2.12.1+cu130 1 2 Tesla T4 
+[   1385s] extras: rc=0 0s :: Using Python 3.14.11 environment at: /tmp/fl/villa/vesuvius/.venv | Checked 5 packages in 77ms
+[   1389s] train_help: rc=0 4s :: options: |   -h, --help   show this help message and exit
+[   1396s] infer_help: rc=0 7s ::   --compile-mode COMPILE_MODE |   --no-compile
+[   1397s] patch: rc=0 1s :: 4 files changed, 58 insertions(+), 3 deletions(-)
+[   1405s] pytest_touched: rc=0 8s :: 28 passed in 5.96s
+[   1409s] regtest: rc=0 3s :: ghtnessGradient", "GaussianBlur", "GaussianNoise", "Sharpen", "OneOf", "BrightnessAdd", "LowResolution", "OneOf", "OneOf", "OneOf"], "graph_any_angle": ["Affine", "Rotate90", "Transpose", "BlankRectangle", "Smear", "SliceIllumination", "BrightnessGradient", "GaussianBlur", "GaussianNoise", "Sharpen", "OneOf", "BrightnessAdd", "LowResolution", "OneOf", "OneOf", "OneOf"], "off": {"n": 60, "iou_min": 1.0, "iou_mean": 1.0, "cover_min": 1.0, "cover_mean": 1.0, "share_turned": 0.0}, "on": {"n": 60, "iou_min": 0.997, "iou_mean": 0.999, "cover_min": 0.829, "cover_mean": 0.925, "share_turned": 0.683}, "file": "/tmp/fl/villa/vesuvius/src/vesuvius/ink_detection/data/augmentations.py", "graph_ok": true}
+[   1409s] registration test PASS {'graph_default': ['Rotate90', 'Transpose', 'BlankRectangle', 'Smear', 'SliceIllumination', 'BrightnessGradient', 'GaussianBlur', 'GaussianNoise', 'Sharpen', 'OneOf', 'BrightnessAdd', 'LowResolution', 'OneOf', 'OneOf', 'OneOf'], 'graph_any_angle': ['Affine', 'Rotate90', 'Transpose', 'BlankRectangle', 'Smear', 'SliceIllumination', 'BrightnessGradient', 'GaussianBlur', 'GaussianNoise', 'Sharpen', 'OneOf', 'BrightnessAdd', 'LowResolution', 'OneOf', 'OneOf', 'OneOf'], 'off': {'n': 60, 'iou_min': 1.0, 'iou_mean': 1.0, 'cover_min': 1.0, 'cover_mean': 1.0, 'share_turned': 0.0}, 'on': {'n': 60, 'iou_min': 0.997, 'iou_mean': 0.999, 'cover_min': 0.829, 'cover_mean': 0.925, 'share_turned': 0.683}, 'file': '/tmp/fl/villa/vesuvius/src/vesuvius/ink_detection/data/augmentations.py', 'graph_ok': True}
+[   1411s] ckpt: rc=0 2s :: -rw-r--r-- 1 root root 138360039 Dec 23 20:01 /tmp/fl/ckpt/hybrid_3d2d-seed42_step-075000.pth | e635558ae6a1a807a7e5ec1e83adfd45bc3c0ac53883ea43f1d4e085d62a9cab  /tmp/fl/ckpt/hybrid_3d2d-seed42_step-075000.pth
+[   1413s] base: rc=0 2s :: checkpoint keys [('model', 'OrderedDict'), ('config', 'dict'), ('step', 'int')] | weights from model tensors 508 params 68175426 | step 74999 mode flat model_type vesuvius_unet_3d_stem_2d patch_size [17, 128, 128] jitter {'enabled': True, 'max_offset': 2, 'padding': 'forbidden', 'probability': 1.0, 'training_only': True, 'window_depth': 17} norm {'mode': 'robust_mad', 'percentile_lower': 1.0, 'percentile_upper': 99.0} opt sgd 0.01 batch 64 loss {'bce_label_smoothing': 0.5, 'dice_label_smoothing': 0.0} precision fp16 aug default [0] ema {'enabled': False, 'decay': 0.999, 'start_step': 0, 'update_every_steps': 1, 'validate': False, 'save_in_checkpoint': False}
+[   1418s] labels: rc=0 5s :: 31952
+[   1476s] sv_w035: rc=0 59s :: 1624
+[   1510s] sv_w039: rc=0 93s :: 2634
+[   1515s] sv_w040: rc=0 97s :: Installed 10 packages in 1.63s | 2770
+[   1572s] sv_w041: rc=0 96s :: 2729
+[   1605s] sv_w044: rc=0 95s :: 2755
+[   1737s] surface volumes 5 problems [] ; renders fetched 8 of 8 [('a211_t00', [41, 1740, 6000]), ('a211_t15', [41, 2860, 6080]), ('a211_t30', [41, 4160, 5800]), ('a211_t45', [41, 5140, 5200]), ('k343_L5_lvx', [41, 7820, 7820]), ('k343_L5_m15', [41, 7620, 7640]), ('k343_L5_m30', [41, 6940, 6940]), ('k343_L5_m45', [41, 5760, 5760])]
+[   1737s] disk: rc=0 0s :: 126M	/tmp/fl/seg | overlay         8.0T  5.6T  2.5T  70% /
+[   1760s] check_ctlb: rc=0 23s :: patches train 5786 val 0 segments 5 | sample {'image': ((1, 17, 128, 128), 'torch.float32'), 'inklabels': ((1, 17, 128, 128), 'torch.float32'), 'supervision_mask': ((1, 17, 128, 128), 'torch.float32'), 'is_unlabeled': ((), 'torch.bool')} image min/mean/max -1.0113016366958618 0.409868061542511 2.6970009803771973 | checked 48 patches: supervised share of pixels 0.7323 ink share of supervised 0.4618 tiles 12
+[   1760s] check_rotb: rc=0 23s :: patches train 5786 val 0 segments 5 | sample {'image': ((1, 17, 128, 128), 'torch.float32'), 'inklabels': ((1, 17, 128, 128), 'torch.float32'), 'supervision_mask': ((1, 17, 128, 128), 'torch.float32'), 'is_unlabeled': ((), 'torch.bool')} image min/mean/max -0.6016365885734558 0.3492875099182129 4.241316795349121 | checked 48 patches: supervised share of pixels 0.6721 ink share of supervised 0.4684 tiles 12
+[   4858s] train_ctlb_b64: rc=0 3099s ::  99%|█████████▉| 2973/3000 [51:02<00:30,  1.12s/it, loss=0.4549, lr=2.12e-07] | 3011it [51:20,  1.12s/it, loss=0.4608, lr=5.87e-10]                           | 100%|██████████| 3000/3000 [51:21<00:00,  1.03s/it, loss=0.4633, lr=0.00e+00]
+[   4858s] arm ctlb train rc 0 batch 64 3099s 1.03 s/step incl. start-up checkpoints ['ckpt_001000.pth', 'ckpt_002000.pth', 'ckpt_003000.pth']
+[   4861s] slim_ctlb_001000: rc=0 3s :: slim /kaggle/working/out/ckpt/ctlb_ckpt_001000.pth 138.357101 MB
+[   4864s] slim_ctlb_002000: rc=0 3s :: slim /kaggle/working/out/ckpt/ctlb_ckpt_002000.pth 138.357101 MB
+[   4867s] slim_ctlb_003000: rc=0 3s :: slim /kaggle/working/out/ckpt/ctlb_ckpt_003000.pth 138.357101 MB
+[   4920s] infer_ctlbs03000_a211_t00: rc=0 53s :: [2026-12-23 20:59:35,407] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 20:59:56,808] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   4921s] read ctlbs03000 a211_t00: 54s, 608 min left
+[   4979s] infer_ctlbs03000_a211_t15: rc=0 58s :: [2026-12-23 21:00:33,670] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 21:00:55,448] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   4980s] read ctlbs03000 a211_t15: 58s, 607 min left
+[   5044s] infer_ctlbs03000_a211_t30: rc=0 64s :: [2026-12-23 21:01:37,310] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 21:01:59,912] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5045s] read ctlbs03000 a211_t30: 65s, 606 min left
+[   5106s] infer_ctlbs03000_a211_t45: rc=0 61s :: [2026-12-23 21:02:41,047] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 21:03:02,150] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5107s] read ctlbs03000 a211_t45: 62s, 605 min left
+[   5267s] infer_ctlbs03000_k343_L5_lvx: rc=0 160s :: [2026-12-23 21:04:40,176] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 21:05:43,804] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5269s] read ctlbs03000 k343_L5_lvx: 162s, 602 min left
+[   5418s] infer_ctlbs03000_k343_L5_m15: rc=0 149s :: [2026-12-23 21:07:12,583] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 21:08:14,389] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5420s] read ctlbs03000 k343_L5_m15: 151s, 600 min left
+[   5567s] infer_ctlbs03000_k343_L5_m30: rc=0 147s :: [2026-12-23 21:09:43,583] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 21:10:43,285] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5568s] read ctlbs03000 k343_L5_m30: 149s, 597 min left
+[   5708s] infer_ctlbs03000_k343_L5_m45: rc=0 140s :: [2026-12-23 21:12:04,255] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 21:13:04,344] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5709s] read ctlbs03000 k343_L5_m45: 141s, 595 min left
+[   5709s] read ctlbs03000: 8/8 renders in 842s
+[   5769s] infer_ctlbs02000_a211_t00: rc=0 59s :: [2026-12-23 21:13:41,475] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 21:14:05,069] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5770s] read ctlbs02000 a211_t00: 60s, 594 min left
+[   5831s] infer_ctlbs02000_a211_t15: rc=0 61s :: [2026-12-23 21:14:42,155] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 21:15:07,082] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5832s] read ctlbs02000 a211_t15: 62s, 593 min left
+[   5895s] infer_ctlbs02000_a211_t30: rc=0 63s :: [2026-12-23 21:15:46,356] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 21:16:10,756] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5896s] read ctlbs02000 a211_t30: 64s, 592 min left
+[   5959s] infer_ctlbs02000_a211_t45: rc=0 63s :: [2026-12-23 21:16:51,193] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 21:17:15,115] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   5960s] read ctlbs02000 a211_t45: 64s, 591 min left
+[   6114s] infer_ctlbs02000_k343_L5_lvx: rc=0 155s :: [2026-12-23 21:18:46,122] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 21:19:50,299] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6116s] read ctlbs02000 k343_L5_lvx: 156s, 588 min left
+[   6267s] infer_ctlbs02000_k343_L5_m15: rc=0 151s :: [2026-12-23 21:21:21,008] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 21:22:23,345] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6269s] read ctlbs02000 k343_L5_m15: 153s, 586 min left
+[   6416s] infer_ctlbs02000_k343_L5_m30: rc=0 146s :: [2026-12-23 21:23:46,592] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 21:24:51,525] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6417s] read ctlbs02000 k343_L5_m30: 148s, 583 min left
+[   6555s] infer_ctlbs02000_k343_L5_m45: rc=0 138s :: [2026-12-23 21:26:10,229] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 21:27:11,087] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6556s] read ctlbs02000 k343_L5_m45: 139s, 581 min left
+[   6556s] read ctlbs02000: 8/8 renders in 847s
+[   6616s] infer_ctlbs01000_a211_t00: rc=0 59s :: [2026-12-23 21:27:47,783] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 21:28:11,916] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6616s] read ctlbs01000 a211_t00: 60s, 580 min left
+[   6677s] infer_ctlbs01000_a211_t15: rc=0 61s :: [2026-12-23 21:28:48,706] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 21:29:13,352] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6678s] read ctlbs01000 a211_t15: 62s, 579 min left
+[   6737s] infer_ctlbs01000_a211_t30: rc=0 59s :: [2026-12-23 21:29:50,559] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 21:30:13,623] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6738s] read ctlbs01000 a211_t30: 60s, 578 min left
+[   6804s] infer_ctlbs01000_a211_t45: rc=0 66s :: [2026-12-23 21:30:54,102] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 21:31:20,042] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6805s] read ctlbs01000 a211_t45: 67s, 577 min left
+[   6953s] infer_ctlbs01000_k343_L5_lvx: rc=0 148s :: [2026-12-23 21:32:45,991] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 21:33:49,952] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   6955s] read ctlbs01000 k343_L5_lvx: 150s, 574 min left
+[   7107s] infer_ctlbs01000_k343_L5_m15: rc=0 152s :: [2026-12-23 21:35:16,936] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 21:36:23,045] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7108s] read ctlbs01000 k343_L5_m15: 153s, 572 min left
+[   7252s] infer_ctlbs01000_k343_L5_m30: rc=0 143s :: [2026-12-23 21:37:45,054] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 21:38:47,615] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7253s] read ctlbs01000 k343_L5_m30: 145s, 569 min left
+[   7392s] infer_ctlbs01000_k343_L5_m45: rc=0 139s :: [2026-12-23 21:40:05,889] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 21:41:08,328] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7394s] read ctlbs01000 k343_L5_m45: 141s, 567 min left
+[   7394s] read ctlbs01000: 8/8 renders in 838s
+[   7395s] ckpt_rots02000: rc=0 1s :: 1a8f1768db8b1886bada02d44d7e5dae60d6e38ca87b9dbc4ca4fdc1a3a87fce  /kaggle/input/notebooks/carsonrodrigues/fl-rotm-main/out/ckpt/rot_ckpt_002000.pth
+[   7453s] infer_rots02000_a211_t00: rc=0 58s :: [2026-12-23 21:41:46,856] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 21:42:09,350] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7454s] read rots02000 a211_t00: 59s, 566 min left
+[   7515s] infer_rots02000_a211_t15: rc=0 61s :: [2026-12-23 21:42:46,293] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 21:43:10,835] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7516s] read rots02000 a211_t15: 62s, 565 min left
+[   7578s] infer_rots02000_a211_t30: rc=0 62s :: [2026-12-23 21:43:49,049] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 21:44:13,808] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7578s] read rots02000 a211_t30: 63s, 564 min left
+[   7641s] infer_rots02000_a211_t45: rc=0 62s :: [2026-12-23 21:44:52,268] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 21:45:17,242] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7642s] read rots02000 a211_t45: 63s, 563 min left
+[   7788s] infer_rots02000_k343_L5_lvx: rc=0 145s :: [2026-12-23 21:46:40,008] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 21:47:43,583] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7789s] read rots02000 k343_L5_lvx: 147s, 560 min left
+[   7934s] infer_rots02000_k343_L5_m15: rc=0 145s :: [2026-12-23 21:49:08,776] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 21:50:10,317] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   7936s] read rots02000 k343_L5_m15: 147s, 558 min left
+[   8076s] infer_rots02000_k343_L5_m30: rc=0 140s :: [2026-12-23 21:51:30,595] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 21:52:32,010] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8077s] read rots02000 k343_L5_m30: 142s, 555 min left
+[   8211s] infer_rots02000_k343_L5_m45: rc=0 134s :: [2026-12-23 21:53:47,625] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 21:54:47,752] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8213s] read rots02000 k343_L5_m45: 136s, 553 min left
+[   8213s] read rots02000: 8/8 renders in 817s
+[   8215s] ckpt_ctls02000: rc=0 2s :: 9d1a9c949c457b358ebabae3a97f74063bb136ad97e04381cd199ef36c3fbd54  /kaggle/input/notebooks/carsonrodrigues/fl-rotm-main/out/ckpt/ctl_ckpt_002000.pth
+[   8273s] infer_ctls02000_a211_t00: rc=0 58s :: [2026-12-23 21:55:25,351] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 21:55:48,742] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8274s] read ctls02000 a211_t00: 59s, 552 min left
+[   8332s] infer_ctls02000_a211_t15: rc=0 58s :: [2026-12-23 21:56:24,681] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 21:56:48,130] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8333s] read ctls02000 a211_t15: 59s, 551 min left
+[   8392s] infer_ctls02000_a211_t30: rc=0 59s :: [2026-12-23 21:57:25,741] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 21:57:48,410] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8393s] read ctls02000 a211_t30: 60s, 550 min left
+[   8456s] infer_ctls02000_a211_t45: rc=0 63s :: [2026-12-23 21:58:26,885] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 21:58:52,037] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8457s] read ctls02000 a211_t45: 64s, 549 min left
+[   8603s] infer_ctls02000_k343_L5_lvx: rc=0 146s :: [2026-12-23 22:00:15,824] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 22:01:18,841] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8604s] read ctls02000 k343_L5_lvx: 148s, 547 min left
+[   8750s] infer_ctls02000_k343_L5_m15: rc=0 145s :: [2026-12-23 22:02:42,047] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 22:03:45,946] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8751s] read ctls02000 k343_L5_m15: 147s, 544 min left
+[   8895s] infer_ctls02000_k343_L5_m30: rc=0 143s :: [2026-12-23 22:05:06,447] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 22:06:10,857] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   8896s] read ctls02000 k343_L5_m30: 145s, 542 min left
+[   9033s] infer_ctls02000_k343_L5_m45: rc=0 137s :: [2026-12-23 22:07:27,418] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 22:08:28,994] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9034s] read ctls02000 k343_L5_m45: 138s, 539 min left
+[   9034s] read ctls02000: 8/8 renders in 820s
+[   9035s] ckpt_rots01000: rc=0 1s :: e578881a8b460b6ecd2bdfd769919acabe576c3598788060ee026127a7a98f05  /kaggle/input/notebooks/carsonrodrigues/fl-rotm-main/out/ckpt/rot_ckpt_001000.pth
+[   9092s] infer_rots01000_a211_t00: rc=0 57s :: [2026-12-23 22:09:05,654] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 22:09:28,735] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9093s] read rots01000 a211_t00: 58s, 538 min left
+[   9152s] infer_rots01000_a211_t15: rc=0 59s :: [2026-12-23 22:10:04,140] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 22:10:27,740] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9153s] read rots01000 a211_t15: 60s, 537 min left
+[   9214s] infer_rots01000_a211_t30: rc=0 61s :: [2026-12-23 22:11:05,678] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 22:11:29,908] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9215s] read rots01000 a211_t30: 62s, 536 min left
+[   9278s] infer_rots01000_a211_t45: rc=0 63s :: [2026-12-23 22:12:08,971] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 22:12:33,905] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9279s] read rots01000 a211_t45: 64s, 535 min left
+[   9427s] infer_rots01000_k343_L5_lvx: rc=0 148s :: [2026-12-23 22:13:57,932] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 22:15:02,919] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9428s] read rots01000 k343_L5_lvx: 150s, 533 min left
+[   9564s] train_rotb_b64: rc=0 7804s :: 100%|█████████▉| 2997/3000 [2:09:20<00:09,  3.01s/it, loss=0.5242, lr=4.75e-08] | 100%|█████████▉| 2997/3000 [2:09:35<00:07,  2.51s/it, loss=0.5062, lr=9.39e-09] | 100%|██████████| 3000/3000 [2:09:46<00:00,  2.60s/it, loss=0.5090, lr=0.00e+00]
+[   9564s] arm rotb train rc 0 batch 64 7804s 2.60 s/step incl. start-up checkpoints ['ckpt_001000.pth', 'ckpt_002000.pth', 'ckpt_003000.pth']
+[   9569s] slim_rotb_001000: rc=0 5s :: slim /kaggle/working/out/ckpt/rotb_ckpt_001000.pth 138.357101 MB
+[   9572s] infer_rots01000_k343_L5_m15: rc=0 143s :: [2026-12-23 22:16:27,031] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 22:17:28,020] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9572s] slim_rotb_002000: rc=0 3s :: slim /kaggle/working/out/ckpt/rotb_ckpt_002000.pth 138.357101 MB
+[   9573s] read rots01000 k343_L5_m15: 144s, 530 min left
+[   9574s] slim_rotb_003000: rc=0 3s :: slim /kaggle/working/out/ckpt/rotb_ckpt_003000.pth 138.357101 MB
+[   9635s] infer_rotbs03000_a211_t00: rc=0 61s :: [2026-12-23 22:18:02,944] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 22:18:31,123] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9636s] read rotbs03000 a211_t00: 62s, 529 min left
+[   9701s] infer_rotbs03000_a211_t15: rc=0 64s :: [2026-12-23 22:19:09,078] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 22:19:36,604] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9702s] read rotbs03000 a211_t15: 66s, 528 min left
+[   9710s] infer_rots01000_k343_L5_m30: rc=0 137s :: [2026-12-23 22:18:45,295] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 22:19:46,213] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9712s] read rots01000 k343_L5_m30: 139s, 528 min left
+[   9763s] infer_rotbs03000_a211_t30: rc=0 61s :: [2026-12-23 22:20:10,002] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 22:20:38,586] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9764s] read rotbs03000 a211_t30: 62s, 527 min left
+[   9833s] infer_rotbs03000_a211_t45: rc=0 69s :: [2026-12-23 22:21:18,706] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 22:21:48,711] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9834s] read rotbs03000 a211_t45: 70s, 526 min left
+[   9849s] infer_rots01000_k343_L5_m45: rc=0 137s :: [2026-12-23 22:21:03,565] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 22:22:05,201] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9850s] read rots01000 k343_L5_m45: 138s, 526 min left
+[   9850s] read rots01000: 8/8 renders in 814s
+[   9851s] ckpt_ctls01000: rc=0 2s :: 460fc7367c7c0bcc51242c9332e1a992818c28f6196bb7affed557c069d7a84c  /kaggle/input/notebooks/carsonrodrigues/fl-rotm-main/out/ckpt/ctl_ckpt_001000.pth
+[   9917s] infer_ctls01000_a211_t00: rc=0 66s :: [2026-12-23 22:22:46,009] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 22:23:13,187] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9918s] read ctls01000 a211_t00: 67s, 525 min left
+[   9984s] infer_ctls01000_a211_t15: rc=0 65s :: [2026-12-23 22:23:52,475] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 22:24:19,819] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9984s] read ctls01000 a211_t15: 66s, 524 min left
+[   9984s] infer_rotbs03000_k343_L5_lvx: rc=0 150s :: [2026-12-23 22:23:16,256] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 22:24:20,694] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[   9986s] read rotbs03000 k343_L5_lvx: 151s, 524 min left
+[  10048s] infer_ctls01000_a211_t30: rc=0 63s :: [2026-12-23 22:24:53,924] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 22:25:23,180] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10049s] read ctls01000 a211_t30: 65s, 523 min left
+[  10117s] infer_ctls01000_a211_t45: rc=0 68s :: [2026-12-23 22:26:02,980] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 22:26:32,508] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10118s] read ctls01000 a211_t45: 69s, 521 min left
+[  10129s] infer_rotbs03000_k343_L5_m15: rc=0 143s :: [2026-12-23 22:25:42,191] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 22:26:44,967] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10130s] read rotbs03000 k343_L5_m15: 145s, 521 min left
+[  10270s] infer_ctls01000_k343_L5_lvx: rc=0 152s :: [2026-12-23 22:27:57,825] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 22:29:06,053] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10272s] read ctls01000 k343_L5_lvx: 154s, 519 min left
+[  10281s] infer_rotbs03000_k343_L5_m30: rc=0 151s :: [2026-12-23 22:28:09,394] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 22:29:16,294] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10282s] read rotbs03000 k343_L5_m30: 152s, 519 min left
+[  10425s] infer_ctls01000_k343_L5_m15: rc=0 153s :: [2026-12-23 22:30:31,748] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 22:31:41,131] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10426s] read ctls01000 k343_L5_m15: 154s, 516 min left
+[  10428s] infer_rotbs03000_k343_L5_m45: rc=0 146s :: [2026-12-23 22:30:38,104] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 22:31:44,798] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10429s] read rotbs03000 k343_L5_m45: 147s, 516 min left
+[  10429s] read rotbs03000: 8/8 renders in 855s
+[  10492s] infer_rotbs02000_a211_t00: rc=0 62s :: [2026-12-23 22:32:20,564] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 22:32:47,558] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10493s] read rotbs02000 a211_t00: 63s, 515 min left
+[  10557s] infer_rotbs02000_a211_t15: rc=0 64s :: [2026-12-23 22:33:24,435] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 22:33:52,529] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10558s] read rotbs02000 a211_t15: 65s, 514 min left
+[  10564s] infer_ctls01000_k343_L5_m30: rc=0 137s :: [2026-12-23 22:32:58,740] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 22:34:00,567] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10565s] read ctls01000 k343_L5_m30: 139s, 514 min left
+[  10619s] infer_rotbs02000_a211_t30: rc=0 61s :: [2026-12-23 22:34:27,161] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 22:34:54,536] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10620s] read rotbs02000 a211_t30: 62s, 513 min left
+[  10689s] infer_rotbs02000_a211_t45: rc=0 69s :: [2026-12-23 22:35:34,396] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 22:36:04,230] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10690s] read rotbs02000 a211_t45: 70s, 512 min left
+[  10696s] infer_ctls01000_k343_L5_m45: rc=0 131s :: [2026-12-23 22:35:12,283] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 22:36:13,070] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10698s] read ctls01000 k343_L5_m45: 133s, 512 min left
+[  10698s] read ctls01000: 8/8 renders in 847s
+[  10791s] infer_rotbs02000_k343_L5_lvx: rc=0 101s :: [2026-12-23 22:37:04,298] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 22:37:47,294] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10792s] read rotbs02000 k343_L5_lvx: 102s, 510 min left
+[  10890s] infer_rotbs02000_k343_L5_m15: rc=0 98s :: [2026-12-23 22:38:43,925] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 22:39:26,723] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10891s] read rotbs02000 k343_L5_m15: 99s, 508 min left
+[  10989s] infer_rotbs02000_k343_L5_m30: rc=0 98s :: [2026-12-23 22:40:22,979] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 22:41:05,693] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  10990s] read rotbs02000 k343_L5_m30: 99s, 507 min left
+[  11085s] infer_rotbs02000_k343_L5_m45: rc=0 94s :: [2026-12-23 22:41:58,723] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 22:42:41,085] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11085s] read rotbs02000 k343_L5_m45: 95s, 505 min left
+[  11085s] read rotbs02000: 8/8 renders in 656s
+[  11124s] infer_rotbs01000_a211_t00: rc=0 39s :: [2026-12-23 22:43:05,340] INFO Accumulating in RAM (0.08 GiB) | [2026-12-23 22:43:20,839] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11125s] read rotbs01000 a211_t00: 39s, 505 min left
+[  11164s] infer_rotbs01000_a211_t15: rc=0 39s :: [2026-12-23 22:43:44,755] INFO Accumulating in RAM (0.13 GiB) | [2026-12-23 22:44:00,187] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11164s] read rotbs01000 a211_t15: 39s, 504 min left
+[  11204s] infer_rotbs01000_a211_t30: rc=0 40s :: [2026-12-23 22:44:24,991] INFO Accumulating in RAM (0.18 GiB) | [2026-12-23 22:44:40,379] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11204s] read rotbs01000 a211_t30: 40s, 503 min left
+[  11245s] infer_rotbs01000_a211_t45: rc=0 41s :: [2026-12-23 22:45:06,350] INFO Accumulating in RAM (0.20 GiB) | [2026-12-23 22:45:21,931] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11246s] read rotbs01000 a211_t45: 41s, 503 min left
+[  11344s] infer_rotbs01000_k343_L5_lvx: rc=0 98s :: [2026-12-23 22:46:18,425] INFO Accumulating in RAM (0.46 GiB) | [2026-12-23 22:47:00,940] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11345s] read rotbs01000 k343_L5_lvx: 100s, 501 min left
+[  11444s] infer_rotbs01000_k343_L5_m15: rc=0 99s :: [2026-12-23 22:47:57,971] INFO Accumulating in RAM (0.43 GiB) | [2026-12-23 22:48:40,805] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11445s] read rotbs01000 k343_L5_m15: 100s, 499 min left
+[  11544s] infer_rotbs01000_k343_L5_m30: rc=0 99s :: [2026-12-23 22:49:38,200] INFO Accumulating in RAM (0.36 GiB) | [2026-12-23 22:50:21,033] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11545s] read rotbs01000 k343_L5_m30: 100s, 498 min left
+[  11639s] infer_rotbs01000_k343_L5_m45: rc=0 93s :: [2026-12-23 22:51:14,031] INFO Accumulating in RAM (0.25 GiB) | [2026-12-23 22:51:55,536] INFO Folder run complete. segments_ran=2 segments_skipped=0
+[  11640s] read rotbs01000 k343_L5_m45: 95s, 496 min left
+[  11640s] read rotbs01000: 8/8 renders in 554s
+[  11640s] final: rc=0 0s :: /dev/loop2       20G  2.9G   17G  15% /kaggle/working
+[  11640s] ALL DONE 194.0 min {'ctlb': ['ckpt_001000.pth', 'ckpt_002000.pth', 'ckpt_003000.pth'], 'rots02000': ['base'], 'ctls02000': ['base'], 'rots01000': ['base'], 'ctls01000': ['base'], 'rotb': ['ckpt_001000.pth', 'ckpt_002000.pth', 'ckpt_003000.pth']}

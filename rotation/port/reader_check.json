@@ -1,0 +1,276 @@
+{
+ "base": {
+  "rows": [
+   {
+    "text": "0343",
+    "angle": 0,
+    "side": "W",
+    "pinned": 17.8,
+    "main": 17.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 0,
+    "side": "B",
+    "pinned": 3.3,
+    "main": 3.3,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 15,
+    "side": "W",
+    "pinned": 28.3,
+    "main": 28.3,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 15,
+    "side": "B",
+    "pinned": 7.7,
+    "main": 7.7,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 30,
+    "side": "W",
+    "pinned": 45.4,
+    "main": 45.4,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 30,
+    "side": "B",
+    "pinned": 26.8,
+    "main": 26.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 45,
+    "side": "W",
+    "pinned": 50.3,
+    "main": 50.3,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 45,
+    "side": "B",
+    "pinned": 26.2,
+    "main": 26.2,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 0,
+    "side": "W",
+    "pinned": 25.3,
+    "main": 25.3,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 0,
+    "side": "B",
+    "pinned": 4.3,
+    "main": 4.3,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 15,
+    "side": "W",
+    "pinned": 36.8,
+    "main": 36.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 15,
+    "side": "B",
+    "pinned": 10.8,
+    "main": 10.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 30,
+    "side": "W",
+    "pinned": 56.5,
+    "main": 56.5,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 30,
+    "side": "B",
+    "pinned": 28.5,
+    "main": 28.5,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 45,
+    "side": "W",
+    "pinned": 60.8,
+    "main": 60.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 45,
+    "side": "B",
+    "pinned": 37.3,
+    "main": 37.3,
+    "diff": 0.0
+   }
+  ],
+  "max_abs_diff": 0.0,
+  "differ": false
+ },
+ "b43": {
+  "rows": [
+   {
+    "text": "0343",
+    "angle": 0,
+    "side": "W",
+    "pinned": 16.8,
+    "main": 16.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 0,
+    "side": "B",
+    "pinned": 4.8,
+    "main": 4.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 15,
+    "side": "W",
+    "pinned": 27.8,
+    "main": 27.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 15,
+    "side": "B",
+    "pinned": 9.9,
+    "main": 9.9,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 30,
+    "side": "W",
+    "pinned": 43.6,
+    "main": 43.6,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 30,
+    "side": "B",
+    "pinned": 21.0,
+    "main": 21.0,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 45,
+    "side": "W",
+    "pinned": 48.6,
+    "main": 48.6,
+    "diff": 0.0
+   },
+   {
+    "text": "0343",
+    "angle": 45,
+    "side": "B",
+    "pinned": 27.1,
+    "main": 27.1,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 0,
+    "side": "W",
+    "pinned": 28.5,
+    "main": 28.5,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 0,
+    "side": "B",
+    "pinned": 5.8,
+    "main": 5.8,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 15,
+    "side": "W",
+    "pinned": 38.3,
+    "main": 38.3,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 15,
+    "side": "B",
+    "pinned": 12.7,
+    "main": 12.7,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 30,
+    "side": "W",
+    "pinned": 59.0,
+    "main": 59.0,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 30,
+    "side": "B",
+    "pinned": 35.2,
+    "main": 35.2,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 45,
+    "side": "W",
+    "pinned": 65.4,
+    "main": 65.4,
+    "diff": 0.0
+   },
+   {
+    "text": "0211",
+    "angle": 45,
+    "side": "B",
+    "pinned": 43.0,
+    "main": 43.0,
+    "diff": 0.0
+   }
+  ],
+  "max_abs_diff": 0.0,
+  "differ": false
+ },
+ "rule": {
+  "model": "base",
+  "limit": 2.0,
+  "max_abs_diff": 0.0,
+  "readers_differ": false
+ }
+}

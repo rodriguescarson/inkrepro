@@ -23,7 +23,8 @@ for r in R:
 scroll = {r['surface']: r['scroll'] for r in R}
 INK, SUB, GRID = "#191919", "#666666", "#e6e6e6"
 LOOK = {"base": ("stock ink_9um", "#5c5c5c"), "ctl": ("fine-tuned, stock augmentation", "#6a4ce2"), "rot": ("fine-tuned, any-angle rotation", "#008a17"),
-        "ctlb": ("fine-tuned, stock augmentation", "#6a4ce2"), "rotb": ("fine-tuned, any-angle rotation", "#008a17")}
+        "ctlb": ("fine-tuned, stock augmentation", "#6a4ce2"), "rotb": ("fine-tuned, any-angle rotation", "#008a17"),
+        "ctlc": ("fine-tuned, stock augmentation", "#6a4ce2"), "rotc": ("fine-tuned, any-angle rotation", "#008a17")}
 A = sorted({int(r['angle']) for r in R if int(r['angle']) <= 45})
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9})
 n = len(surf); fig, axs = plt.subplots(2, n, figsize=(3.05 * n + 0.6, 6.6), dpi=170, sharey='row')

@@ -8,21 +8,25 @@ works on the reading side: turn the render upright, read it, turn the result bac
 This folder tests the other remedy, on the training side. Two fine-tunes of the public `ink_9um` model that differ in one
 thing: one of them also turns each training patch by a random angle. Everything else is the same, including the seed.
 
-Measured on 22 and 23 December 2026. The pass and fail rules were written down, with a checksum, before training.
+Measured from 22 to 24 December 2026. The pass and fail rules were written down, with a checksum, before training.
 
 ## The short answer
 
-- **It lowers the false ink under tilt in every comparison, with both seeds.** On two texts with a known answer, tilted 30 and 45 degrees, the rotation-trained model calls ink on 12% to 24% of the
-  letter area on the blank side of the sheet, where there is nothing to find. The control fine-tune calls 34% to 44%.
-  That is 15 to 25 points lower in all 8 comparisons; the rotation arm's false ink is 33% to 63% of its control's.
+- **It lowers the false ink under tilt in every comparison, with all three seeds.** On two texts with a known answer, tilted 30 and 45 degrees, the rotation-trained model calls ink on 12% to 26% of the
+  letter area on the blank side of the sheet, where there is nothing to find. The control fine-tune calls 34% to 46%.
+  That is 15 to 25 points lower in all 12 comparisons; the rotation arm's false ink is 33% to 63% of its control's.
 - **By my own rules the first run is a partial pass.** The bar was "half the control's false ink or less". 3 of 4 comparisons clear it; the miss is PHerc. 0211 at 45 degrees, 23.2 per cent against a bar of 21.8.
-- **A second seed does not repeat the pass.** With fine-tune seed 43, 2 of 4 comparisons clear the bar and nothing is lost at level. The rule for "it repeats" was 3 of 4, so by that rule it does not. Over the two seeds, 5 of 8 comparisons reach "half or less": the fall is there every time, the size of it is not always what I asked for.
+- **A second seed does not repeat the pass.** With fine-tune seed 43, 2 of 4 comparisons clear the bar and nothing is lost at level. The rule for "it repeats" was 3 of 4, so by that rule it does not.
+- **A third seed clears the bar on 3 of 4**, and the level check holds. Over the three seeds, 8 of 12 comparisons reach "half or less": the fall is there every time, the size of it is not always what I asked for.
+  At the earlier checkpoints of the same runs (1,000 and 2,000 steps) the level check fails in 4 of 6 pairs: part-way through, the rotation arm calls more ink at level than the rule allows.
 - **It is not a full fix.** The rotation-trained model's false ink still rises with tilt (6% level to 14% at 45 degrees on PHerc. 0343, 9% to 23% on PHerc. 0211).
   Reading upright with the stock model is still cleaner on the blank face.
-- **On hand labels from three other scrolls, it beats the control under tilt on 10 of 10 comparisons, and the stock model on 5 of 10.**
+- **On hand labels from three other scrolls, it beats the control under tilt on 10 of 10 comparisons with each of 3 seeds, and the stock model on 5 of 10 comparisons with each of 3 seeds.**
   A 3,000-step fine-tune on one scroll costs accuracy on other scrolls, and at level the stock model is ahead on 5 of 5 surfaces.
 - **Reader V4 is already cleaner than either fine-tune.** On PHerc. 0211, which is not in its training list, it calls 3% of the letter area on the blank side level and 8% at 45 degrees. Its false ink still grows with tilt, from a lower start.
-- **So this is a recommendation, not a new reader.** Put any-angle turns in the augmentation of the next full training run.
+- **Ported to villa's current main, the change lowers false ink under tilt in 8 of 8 comparisons over two seeds, by 13 to 21 points; the level check passes on 2 of 4.**
+  By the rule written before each run, the first pair trained there does not reproduce the effect and the second does. The level check failed with one seed of two.
+- **So this is a recommendation, not a new reader.** Put any-angle turns in the augmentation of the next full training run, and check the level render when you do: on main the level check passed with one seed of two.
   The checkpoints here are evidence for that. They are not meant to replace `ink_9um`.
 
 ## The change
@@ -37,8 +41,35 @@ so that the control arm runs the same file: [`augmentation.patch`](augmentation.
 Before training, a test checked that the label stays on the image after the transform (overlap 0.997 or more on 60 draws; 0.996 or more when the same test ran again before the second-seed run),
 and that with the switch off no patch is turned: [`results/regtest_on.json`](results/regtest_on.json), [`results/regtest_off.json`](results/regtest_off.json).
 
-Villa's main branch has since moved ink training onto `vc_reader.transforms`, which already has an `Affine` transform with a
-`degrees` argument. I have not ported or tested the option there.
+### The same change on villa's current main
+
+Villa's main branch has since moved ink training onto `vc_reader.transforms`. There the change is one `Affine` transform, added as a new
+preset called `default_any_angle`: [`port/main_port.patch`](port/main_port.patch), against main at `ecd2c46e` (23 Dec 2026). It touches four files:
+the preset, the config's list of allowed presets, one line of the docs, and a test.
+
+I built `vc_reader` from that commit on a CPU machine and ran the patch against it. The job is [`port/port_test_template.py`](port/port_test_template.py)
+and its output is [`port/port_test.json`](port/port_test.json).
+
+| Check | Result |
+|---|---|
+| The new preset is the default graph with one `Affine` ahead of it | yes |
+| The `default` preset gives the same output before and after the patch | bit-identical on 60 of 60 seeds |
+| Image, label and supervision mask turn together | label and image agree on 99.97% or more of the supervised voxels, over 40 seeds; 83% or more of the patch stays supervised |
+| How often it turns | 291 of 400 draws (0.73; the setting is 0.7) |
+| The angles | -44.2 to +44.5 degrees; a Kolmogorov-Smirnov test against a uniform spread gives p = 0.88 |
+| Scale and depth | two markers 60 voxels apart stay 60.0 voxels apart; every depth slice turns alike |
+| Villa's own tests for this file, with the patch applied | 2 passed (the existing default-graph test and the one the patch adds) |
+| Villa's whole `tests/ink_detection` folder, with the patch applied | 430 passed, 8 skipped, 0 failed (main's own lockfile, Python 3.14, CPU; the slow and network tests are left out, as in villa's CI) |
+| The settings stored in the public `ink_9um` checkpoint, read by main's config code with the new preset | accepted |
+
+A first version of the angle check read the angle from sharp stripes, and its spread leaned to large angles. I took that to be the estimator and
+not the transform, and measured again from two marker points, which is exact; that is the row above, and it agrees with a uniform spread.
+The first version's output is kept in [`port/port_test_stripes.json`](port/port_test_stripes.json).
+
+Every result in the next four sections comes from the patch against `0fb38c4`, which uses the older augmentation library. The port is different code that turns a patch
+about the same axis, by the same range of angles, with the same probability. A matched pair was then trained with the port itself:
+[A pair trained on villa's current main](#a-pair-trained-on-villas-current-main).
+The tests above are villa's ink tests only, run in [`port/main_env_template.py`](port/main_env_template.py); the rest of villa's suite was not run.
 
 ## The test
 
@@ -191,31 +222,281 @@ What repeats: the direction, in all 8 comparisons, and nothing lost at level. Wh
 
 ![second seed](figures/tilt_seed43.png)
 
-### Earlier in the fine-tune
+## A third seed
 
-The seed-42 checkpoints at 1,000 and 2,000 steps, on the same renders. Reported only; no rule was set for these.
+After the write-up went public, both arms were trained a third time, with fine-tune seed 44. What would be done with the result was written down first, in the
+20:09 IST section of [`prereg/PREREG.md`](prereg/PREREG.md): the four rules are applied to this seed on its own; no outcome changes an earlier verdict; and the sentence
+"lower in every comparison" stays in this write-up only if seed 44 is lower in all four tilted comparisons too.
 
-| PHerc. 0343, blank side | 30° | 45° |
+**PHerc. 0343**, blank side
+
+| Degrees off level | 0 | 15 | 30 | 45 |
+|---|---|---|---|---|
+| control, seed 42 | 6% | 14% | 37% | 36% |
+| control, seed 43 | 6% | 13% | 34% | 34% |
+| control, seed 44 | 7% | 15% | 38% | 40% |
+| rotation, seed 42 | 6% | 6% | 12% | 14% |
+| rotation, seed 43 | 7% | 7% | 15% | 16% |
+| rotation, seed 44 | 8% | 8% | 14% | 16% |
+| control, mean of three | 6% | 14% | 36% | 37% |
+| rotation, mean of three | 7% | 7% | 14% | 15% |
+
+**PHerc. 0211**, blank side
+
+| Degrees off level | 0 | 15 | 30 | 45 |
+|---|---|---|---|---|
+| control, seed 42 | 9% | 17% | 39% | 44% |
+| control, seed 43 | 7% | 15% | 36% | 39% |
+| control, seed 44 | 9% | 18% | 42% | 46% |
+| rotation, seed 42 | 9% | 13% | 18% | 23% |
+| rotation, seed 43 | 9% | 13% | 20% | 24% |
+| rotation, seed 44 | 9% | 14% | 20% | 26% |
+| control, mean of three | 8% | 17% | 39% | 43% |
+| rotation, mean of three | 9% | 13% | 20% | 24% |
+
+| Rule, seed 44 | Measured vs bar, per cent | Result |
 |---|---|---|
-| control, step 1,000 | 40% | 39% |
-| control, step 2,000 | 38% | 38% |
-| control, step 3,000 | 37% | 36% |
-| rotation, step 1,000 | 14% | 16% |
-| rotation, step 2,000 | 17% | 20% |
-| rotation, step 3,000 | 12% | 14% |
+| P1, PHerc. 0343, 30° | 14.5 vs 18.9 | pass |
+| P1, PHerc. 0343, 45° | 15.6 vs 19.9 | pass |
+| P1, PHerc. 0211, 30° | 20.3 vs 20.9 | pass |
+| P1, PHerc. 0211, 45° | 25.6 vs 22.8 | **fail** |
+| P2, PHerc. 0343, 30° | 14.5 vs 17.8 | pass |
+| P2, PHerc. 0343, 45° | 15.6 vs 17.8 | pass |
+| P2, PHerc. 0211, 30° | 20.3 vs 20.8 | pass |
+| P2, PHerc. 0211, 45° | 25.6 vs 20.8 | **fail** |
+| G1, PHerc. 0343 | written 27.8 vs 17.2; blank 7.9 vs 8.7 | pass |
+| G1, PHerc. 0211 | written 39.4 vs 24.2; blank 9.4 vs 10.7 | pass |
+| G2, PHerc. 0343, 30° | 23.0 vs 15.9 | pass |
+| G2, PHerc. 0343, 45° | 25.4 vs 15.9 | pass |
+| G2, PHerc. 0211, 30° | 33.6 vs 24.0 | pass |
+| G2, PHerc. 0211, 45° | 31.4 vs 24.0 | pass |
 
-| PHerc. 0211, blank side | 30° | 45° |
+**Seed 44 on its own:** P1 on 3 of 4, G1 holds, P2 on 3 of 4, G2 on 4 of 4. By the first run's rule that is partial.
+
+- **Direction.** With seed 44 the rotation arm is lower than its control in 4 of 4 tilted comparisons, by 19.9 to 24.2 points. So "lower in every comparison" stays.
+- **Size.** Over the three seeds, 8 of 12 comparisons meet "half or less". The gap is 14.5 to 24.7 points; the rotation arm's false ink is 33% to 63% of its control's.
+- **Spread.** Across the three seeds the same arm moves by up to 6.6 points (control) and 2.6 points (rotation) on the blank side, at any of the four angles.
+- **Earlier verdicts.** Unchanged. Seed 42 stays a partial pass and seed 43 stays "does not repeat".
+
+![third seed](figures/tilt_seed44.png)
+
+### Every saved checkpoint
+
+Each run saved a checkpoint at 1,000, 2,000 and 3,000 steps. All nine pairs (three seeds, three steps), read on the same eight renders, blank side.
+Reported only: no checkpoint is chosen from this table and no test is attached to it.
+
+| Seed | Step | PHerc. 0343 30° | PHerc. 0343 45° | PHerc. 0211 30° | PHerc. 0211 45° | Half or less | Lower |
+|---|---|---|---|---|---|---|---|
+| 42 | 1,000 | 13.6 vs 39.8 (+26.2) | 15.7 vs 38.9 (+23.2) | 15.9 vs 44.6 (+28.7) | 20.1 vs 50.3 (+30.2) | 4 of 4 | 4 of 4 |
+| 42 | 2,000 | 17.2 vs 38.2 (+21.0) | 20.3 vs 37.7 (+17.4) ✗ | 24.3 vs 39.5 (+15.2) ✗ | 30.9 vs 44.3 (+13.4) ✗ | 1 of 4 | 4 of 4 |
+| 42 | 3,000 | 12.3 vs 37.0 (+24.7) | 14.1 vs 36.0 (+21.9) | 18.5 vs 39.4 (+20.9) | 23.2 vs 43.6 (+20.4) ✗ | 3 of 4 | 4 of 4 |
+| 43 | 1,000 | 20.1 vs 36.9 (+16.8) ✗ | 22.1 vs 36.9 (+14.8) ✗ | 27.4 vs 36.6 (+9.2) ✗ | 30.3 vs 42.1 (+11.8) ✗ | 0 of 4 | 4 of 4 |
+| 43 | 2,000 | 19.6 vs 34.0 (+14.4) ✗ | 20.5 vs 35.1 (+14.6) ✗ | 25.7 vs 38.7 (+13.0) ✗ | 28.8 vs 40.0 (+11.2) ✗ | 0 of 4 | 4 of 4 |
+| 43 | 3,000 | 14.9 vs 33.6 (+18.7) | 16.0 vs 34.2 (+18.2) | 20.5 vs 35.9 (+15.4) ✗ | 24.4 vs 38.9 (+14.5) ✗ | 2 of 4 | 4 of 4 |
+| 44 | 1,000 | 13.2 vs 39.9 (+26.7) | 16.2 vs 42.0 (+25.8) | 20.5 vs 43.5 (+23.0) | 25.2 vs 48.1 (+22.9) ✗ | 3 of 4 | 4 of 4 |
+| 44 | 2,000 | 18.0 vs 41.7 (+23.7) | 19.3 vs 42.7 (+23.4) | 24.4 vs 42.8 (+18.4) ✗ | 30.0 vs 48.0 (+18.0) ✗ | 2 of 4 | 4 of 4 |
+| 44 | 3,000 | 14.5 vs 37.7 (+23.2) | 15.6 vs 39.8 (+24.2) | 20.3 vs 41.9 (+21.6) | 25.6 vs 45.5 (+19.9) ✗ | 3 of 4 | 4 of 4 |
+
+Each cell: rotation arm's Bk against its control's, with the gap in points; ✗ marks a comparison that misses "half or less".
+Over 9 pairs and 36 comparisons: the rotation arm is lower in 36, by 9.2 to 30.2 points; "half or less" is met in 18; the level check (G1) holds for 5 of 9 pairs.
+
+Held against "half or less", the nine pairs give 4, 1, 3, 0, 0, 2, 3, 2 and 3 of 4 (in the order of the table). So where a run lands against that bar depends on the seed and on when it is stopped:
+within one run, from one checkpoint to another, the rotation arm moves by up to 11 points and the control by up to 7. The smallest gap between the arms is 9.2 points, so not every gap is larger than that.
+
+**The level check on the same nine pairs.** The rule (G1) allows the rotation arm, at level, the control's blank-side value plus 2 points. Blank side at level, per cent:
+
+| Seed | Step | PHerc. 0343, rotation vs limit | PHerc. 0211, rotation vs limit | Level check |
+|---|---|---|---|---|
+| 42 | 1,000 | 6.9 vs 9.9 | 7.8 vs 14.2 | holds |
+| 42 | 2,000 | 7.9 vs 8.0 | 11.8 vs 10.6 ✗ | **fails** |
+| 42 | 3,000 | 5.9 vs 7.7 | 9.0 vs 10.9 | holds |
+| 43 | 1,000 | 8.6 vs 7.6 ✗ | 11.9 vs 9.1 ✗ | **fails** |
+| 43 | 2,000 | 10.7 vs 9.5 ✗ | 13.1 vs 10.6 ✗ | **fails** |
+| 43 | 3,000 | 6.7 vs 8.1 | 9.0 vs 9.1 | holds |
+| 44 | 1,000 | 6.9 vs 8.5 | 9.1 vs 11.4 | holds |
+| 44 | 2,000 | 9.4 vs 9.6 | 11.6 vs 10.9 ✗ | **fails** |
+| 44 | 3,000 | 7.9 vs 8.7 | 9.4 vs 10.7 | holds |
+
+The level check holds at step 3,000 with 3 of 3 seeds and at 2 of the 6 earlier checkpoints. Every miss is on the blank side, by 0.7 to 2.8 points over the limit; the written side passes in all nine.
+So part-way through the fine-tune the rotation arm often calls more ink at level than the rule allows, and by the last step, where the learning rate has reached zero, it does not. That reading was made after seeing the table; nothing here tests it.
+
+## A pair trained on villa's current main
+
+Everything above was trained and read at villa commit `0fb38c4` (August 2026). To see whether the port does the same job, both arms were trained once more
+on main at `ecd2c46e`, with main's trainer and main's reader. The rule was written before the run: the 21:28 IST section of [`prereg/PREREG.md`](prereg/PREREG.md).
+
+|  | Control | Rotation |
 |---|---|---|
-| control, step 1,000 | 45% | 50% |
-| control, step 2,000 | 40% | 44% |
-| control, step 3,000 | 39% | 44% |
-| rotation, step 1,000 | 16% | 20% |
-| rotation, step 2,000 | 24% | 31% |
-| rotation, step 3,000 | 18% | 23% |
+| Start | `scrollprize/ink_9um`, `hybrid_3d2d-seed42/step-075000.pth` | the same |
+| `augmentation_preset` | `default` | `default_any_angle` |
+| Training data and schedule | the same five PHerc. 0139 segments; 3,000 steps, batch 64, SGD, learning rate 0.002, fp16, seed 42 | the same |
+| Code | villa main with [`port/main_port.patch`](port/main_port.patch) applied | the same tree |
 
-Held against the same "half or less" bar, the three checkpoints of the first run give 4, 1 and 3 of 4. So where a run lands against that bar depends on when it is stopped:
-from one checkpoint to the next the rotation arm moves by up to 11 points and the control by up to 7. The gap between the arms is larger than that at every checkpoint
-(13 to 30 points over all 16 comparisons made here).
+The two training configs as run differ in that one value, the run description and the output folder:
+[`port/train_ctl_main.json`](port/train_ctl_main.json), [`port/train_rot_main.json`](port/train_rot_main.json). Both arms ran on one free Kaggle session (two T4 cards, 157 minutes).
+The kernel is [`port/train_main_template.py`](port/train_main_template.py).
+
+**PHerc. 0343**, read by main's reader
+
+| Degrees off level | 0 | 15 | 30 | 45 |
+|---|---|---|---|---|
+| stock `ink_9um` seed 42, written side | 18% | 28% | 45% | 50% |
+| stock `ink_9um` seed 42, blank side | 3% | 8% | 27% | 26% |
+| control, trained on main, written side | 21% | 31% | 47% | 51% |
+| control, trained on main, blank side | 6% | 14% | 35% | 34% |
+| rotation, trained on main, written side | 29% | 31% | 38% | 44% |
+| rotation, trained on main, blank side | 9% | 8% | 16% | 17% |
+
+**PHerc. 0211**, read by main's reader
+
+| Degrees off level | 0 | 15 | 30 | 45 |
+|---|---|---|---|---|
+| stock `ink_9um` seed 42, written side | 25% | 37% | 56% | 61% |
+| stock `ink_9um` seed 42, blank side | 4% | 11% | 28% | 37% |
+| control, trained on main, written side | 28% | 37% | 55% | 59% |
+| control, trained on main, blank side | 8% | 15% | 36% | 42% |
+| rotation, trained on main, written side | 43% | 46% | 55% | 59% |
+| rotation, trained on main, blank side | 11% | 16% | 23% | 27% |
+
+![the pair trained on main](figures/tilt_mainbranch.png)
+
+| Rule | Bar | Measured, per cent | Result |
+|---|---|---|---|
+| P1, PHerc. 0343, 30° | rotation blank side ≤ half of control's | 16.1 vs 17.4 | pass |
+| P1, PHerc. 0343, 45° | rotation blank side ≤ half of control's | 16.6 vs 17.0 | pass |
+| P1, PHerc. 0211, 30° | rotation blank side ≤ half of control's | 23.2 vs 18.1 | **fail** |
+| P1, PHerc. 0211, 45° | rotation blank side ≤ half of control's | 27.0 vs 21.2 | **fail** |
+| P2, PHerc. 0343, 30° | rotation blank side ≤ 2 × its level value + 2 points | 16.1 vs 19.4 | pass |
+| P2, PHerc. 0343, 45° | rotation blank side ≤ 2 × its level value + 2 points | 16.6 vs 19.4 | pass |
+| P2, PHerc. 0211, 30° | rotation blank side ≤ 2 × its level value + 2 points | 23.2 vs 24.8 | pass |
+| P2, PHerc. 0211, 45° | rotation blank side ≤ 2 × its level value + 2 points | 27.0 vs 24.8 | **fail** |
+| G1, PHerc. 0343 | written side ≥ 0.8 × control's; blank side ≤ control's + 2 points | written 28.6 vs 16.6; blank 8.7 vs 8.4 | **fail** |
+| G1, PHerc. 0211 | written side ≥ 0.8 × control's; blank side ≤ control's + 2 points | written 42.9 vs 22.8; blank 11.4 vs 10.1 | **fail** |
+| The port's own rule, PHerc. 0343, 30° | control minus rotation ≥ 10 points | 18.8 points | pass |
+| The port's own rule, PHerc. 0343, 45° | control minus rotation ≥ 10 points | 17.4 points | pass |
+| The port's own rule, PHerc. 0211, 30° | control minus rotation ≥ 10 points | 13.0 points | pass |
+| The port's own rule, PHerc. 0211, 45° | control minus rotation ≥ 10 points | 15.5 points | pass |
+
+By the first run's rules this pair is: P1 on 2 of 4, G1 fails, P2 on 3 of 4, G2 on 4 of 4. **Verdict: partial.**
+
+**The port does not reproduce the effect**, by the rule set for it. The rule had two parts, and both had to hold.
+- **Under tilt: met.** The rotation arm is lower in 4 of 4 tilted comparisons, by 13.0 to 18.8 points. The bar was 10 points each time.
+- **At level: not met.** The rotation arm calls more ink on the blank side at level than the rule allows: 8.7 per cent against a limit of 8.4 on PHerc. 0343 and 11.4 per cent against a limit of 10.1 on PHerc. 0211 (the limit is the control's value plus 2 points).
+- **What follows from the rule.** The recommendation in this write-up stands for the code that was tested at `0fb38c4`. For the port it is not shown.
+
+A description, written after seeing these numbers, so it is not a test: at level the rotation arm's map is brighter on both sides of the sheet, not only on the blank one.
+Its written side is at 28.6 per cent against the control's 20.8 (PHerc. 0343) and 42.9 per cent against the control's 28.5 (PHerc. 0211), and its written-face AUC at level is 0.59 against 0.54 and 0.80 against 0.76.
+The same pattern, a brighter rotation map at level that fails the level check, also appears at the pinned commit: in 4 of the 6 earlier checkpoints (seed 42 at 2,000, seed 43 at 1,000, seed 43 at 2,000, seed 44 at 2,000) and in 0 of the 3 final ones (table under [Every saved checkpoint](#every-saved-checkpoint)).
+On main the final checkpoint failed with seed 42 and held with seed 43, and over the six checkpoints saved on main the level check holds in 2 (tables below). Two pairs cannot say whether main differs from the pinned commit in this.
+
+### Main's reader against the pinned reader
+
+The same public checkpoint (seed 42, step 75,000), the same eight renders, the same settings, read by the two versions of villa's reader.
+
+| Text | Angle | Written, pinned reader | Written, main's reader | Blank, pinned reader | Blank, main's reader |
+|---|---|---|---|---|---|
+| PHerc. 0343 | 0° | 17.8 | 17.8 | 3.3 | 3.3 |
+| PHerc. 0343 | 15° | 28.3 | 28.3 | 7.7 | 7.7 |
+| PHerc. 0343 | 30° | 45.4 | 45.4 | 26.8 | 26.8 |
+| PHerc. 0343 | 45° | 50.3 | 50.3 | 26.2 | 26.2 |
+| PHerc. 0211 | 0° | 25.3 | 25.3 | 4.3 | 4.3 |
+| PHerc. 0211 | 15° | 36.8 | 36.8 | 10.8 | 10.8 |
+| PHerc. 0211 | 30° | 56.5 | 56.5 | 28.5 | 28.5 |
+| PHerc. 0211 | 45° | 60.8 | 60.8 | 37.3 | 37.3 |
+
+The largest of the 16 differences is 0.0 points; the limit set beforehand was 2. So the two readers agree to within the limit, and the numbers above can be set beside the earlier runs'.
+The ink maps themselves, compared pixel by pixel ([`scripts/reader_maps.py`](scripts/reader_maps.py)): 6 of the 16 are identical, and the others differ by at most 1 grey level out of 255 on at most 0.003% of their pixels.
+
+### A second seed on main
+
+Because the level check failed, both arms were trained on main once more, with training seed 43. What would be done with the result was written down first, in the 01:06 IST section of 24 Dec:
+the rules are applied to this pair on its own, the first pair's result does not change, and "the level cost repeats" means the level check fails on at least one text again.
+
+**PHerc. 0343**, read by main's reader
+
+| Degrees off level | 0 | 15 | 30 | 45 |
+|---|---|---|---|---|
+| control, seed 42, blank side | 6% | 14% | 35% | 34% |
+| control, seed 43, blank side | 7% | 14% | 36% | 34% |
+| rotation, seed 42, blank side | 9% | 8% | 16% | 17% |
+| rotation, seed 43, blank side | 7% | 8% | 15% | 15% |
+| control, seed 42, written side | 21% | 31% | 47% | 51% |
+| control, seed 43, written side | 20% | 33% | 51% | 52% |
+| rotation, seed 42, written side | 29% | 31% | 38% | 44% |
+| rotation, seed 43, written side | 28% | 33% | 38% | 43% |
+
+**PHerc. 0211**, read by main's reader
+
+| Degrees off level | 0 | 15 | 30 | 45 |
+|---|---|---|---|---|
+| control, seed 42, blank side | 8% | 15% | 36% | 42% |
+| control, seed 43, blank side | 8% | 18% | 41% | 44% |
+| rotation, seed 42, blank side | 11% | 16% | 23% | 27% |
+| rotation, seed 43, blank side | 10% | 15% | 23% | 25% |
+| control, seed 42, written side | 28% | 37% | 55% | 59% |
+| control, seed 43, written side | 29% | 39% | 58% | 62% |
+| rotation, seed 42, written side | 43% | 46% | 55% | 59% |
+| rotation, seed 43, written side | 41% | 46% | 55% | 57% |
+
+| Rule, seed 43 on main | Bar | Measured, per cent | Result |
+|---|---|---|---|
+| P1, PHerc. 0343, 30° | rotation blank side ≤ half of control's | 15.0 vs 17.8 | pass |
+| P1, PHerc. 0343, 45° | rotation blank side ≤ half of control's | 15.4 vs 17.1 | pass |
+| P1, PHerc. 0211, 30° | rotation blank side ≤ half of control's | 22.7 vs 20.7 | **fail** |
+| P1, PHerc. 0211, 45° | rotation blank side ≤ half of control's | 25.2 vs 21.8 | **fail** |
+| P2, PHerc. 0343, 30° | rotation blank side ≤ 2 × its level value + 2 points | 15.0 vs 16.2 | pass |
+| P2, PHerc. 0343, 45° | rotation blank side ≤ 2 × its level value + 2 points | 15.4 vs 16.2 | pass |
+| P2, PHerc. 0211, 30° | rotation blank side ≤ 2 × its level value + 2 points | 22.7 vs 22.4 | **fail** |
+| P2, PHerc. 0211, 45° | rotation blank side ≤ 2 × its level value + 2 points | 25.2 vs 22.4 | **fail** |
+| G1, PHerc. 0343 | written side ≥ 0.8 × control's; blank side ≤ control's + 2 points | written 27.9 vs 15.8; blank 7.1 vs 8.9 | pass |
+| G1, PHerc. 0211 | written side ≥ 0.8 × control's; blank side ≤ control's + 2 points | written 40.9 vs 23.5; blank 10.2 vs 10.4 | pass |
+| The port's own rule, PHerc. 0343, 30° | control minus rotation ≥ 10 points | 20.7 points | pass |
+| The port's own rule, PHerc. 0343, 45° | control minus rotation ≥ 10 points | 18.7 points | pass |
+| The port's own rule, PHerc. 0211, 30° | control minus rotation ≥ 10 points | 18.7 points | pass |
+| The port's own rule, PHerc. 0211, 45° | control minus rotation ≥ 10 points | 18.4 points | pass |
+
+**The second pair on its own:** P1 on 2 of 4, G1 holds, P2 on 2 of 4, G2 on 4 of 4. By the port's rule it **reproduces** the effect.
+
+- **The tilt effect on main repeats.** The four gaps of this pair are 18.4 to 20.7 points; the bar was 10 each time.
+- **The level cost does not repeat.** With seed 43 the level check holds on both texts (PHerc. 0343: blank 7.1 per cent against a limit of 8.9; PHerc. 0211: blank 10.2 per cent against a limit of 10.4). So on main it failed with one seed of two.
+- **Over the two pairs on main.** Gaps of 10 points or more: 8 of 8. Level checks passed: 2 of 4.
+- **The first pair.** Unchanged: by its rule it does not reproduce the effect.
+
+![second pair on main](figures/tilt_mainbranch_seed43.png)
+
+### Every saved checkpoint on main
+
+All 6 pairs saved on main (two seeds, three steps), read on the same eight renders, blank side. Reported only: no checkpoint is chosen from this table and no test is attached to it.
+
+| Seed | Step | PHerc. 0343 30° | PHerc. 0343 45° | PHerc. 0211 30° | PHerc. 0211 45° | Half or less | Lower |
+|---|---|---|---|---|---|---|---|
+| 42 | 1,000 | 25.3 vs 38.4 (+13.1) ✗ | 26.0 vs 36.1 (+10.1) ✗ | 35.5 vs 36.5 (+1.0) ✗ | 40.0 vs 43.0 (+3.0) ✗ | 0 of 4 | 4 of 4 |
+| 42 | 2,000 | 20.3 vs 37.8 (+17.5) ✗ | 20.1 vs 36.9 (+16.8) ✗ | 28.4 vs 40.0 (+11.6) ✗ | 32.4 vs 46.6 (+14.2) ✗ | 0 of 4 | 4 of 4 |
+| 42 | 3,000 | 16.1 vs 34.9 (+18.8) | 16.6 vs 34.0 (+17.4) | 23.2 vs 36.2 (+13.0) ✗ | 27.0 vs 42.5 (+15.5) ✗ | 2 of 4 | 4 of 4 |
+| 43 | 1,000 | 15.5 vs 24.7 (+9.2) ✗ | 15.1 vs 27.0 (+11.9) ✗ | 20.8 vs 29.1 (+8.3) ✗ | 25.5 vs 33.7 (+8.2) ✗ | 0 of 4 | 4 of 4 |
+| 43 | 2,000 | 11.8 vs 36.8 (+25.0) | 13.2 vs 35.1 (+21.9) | 21.6 vs 43.1 (+21.5) ✗ | 22.8 vs 45.9 (+23.1) | 3 of 4 | 4 of 4 |
+| 43 | 3,000 | 15.0 vs 35.7 (+20.7) | 15.4 vs 34.1 (+18.7) | 22.7 vs 41.4 (+18.7) ✗ | 25.2 vs 43.6 (+18.4) ✗ | 2 of 4 | 4 of 4 |
+
+Each cell: rotation arm's Bk against its control's, with the gap in points; ✗ marks a comparison that misses "half or less".
+Over 6 pairs and 24 comparisons: the rotation arm is lower in 24, by 1.0 to 25.0 points; "half or less" is met in 7; the level check (G1) holds for 2 of 6 pairs.
+
+By step, gaps of 10 points or more: 3 of 8 at 1,000, 8 of 8 at 2,000, 8 of 8 at 3,000. At 1,000 steps on main the gap is 1.0 to 13.1 points, smaller than at the pinned commit at the same step (9.2 to 30.2).
+
+At level, for the same pairs. This table was decided after the first pair on main had been seen, so it describes and does not test:
+
+| Seed | Step | PHerc. 0343, written, control / rotation | PHerc. 0343, blank, control / rotation | PHerc. 0343, AUC, control / rotation | PHerc. 0211, written, control / rotation | PHerc. 0211, blank, control / rotation | PHerc. 0211, AUC, control / rotation | Level check |
+|---|---|---|---|---|---|---|---|---|
+| 42 | 1,000 | 18.8 / 32.9 | 7.0 / 12.5 | 0.53 / 0.59 | 25.5 / 47.0 | 7.7 / 18.6 | 0.83 / 0.85 | 0 of 2 |
+| 42 | 2,000 | 22.9 / 31.7 | 7.7 / 11.8 | 0.53 / 0.59 | 31.0 / 46.5 | 9.5 / 15.2 | 0.80 / 0.81 | 0 of 2 |
+| 42 | 3,000 | 20.8 / 28.6 | 6.4 / 8.7 | 0.54 / 0.59 | 28.5 / 42.9 | 8.1 / 11.4 | 0.76 / 0.80 | 0 of 2 |
+| 43 | 1,000 | 13.1 / 28.1 | 3.5 / 7.5 | 0.53 / 0.59 | 19.7 / 45.5 | 3.2 / 11.1 | 0.78 / 0.84 | 0 of 2 |
+| 43 | 2,000 | 20.5 / 24.5 | 6.7 / 5.3 | 0.56 / 0.57 | 30.3 / 39.0 | 9.1 / 8.7 | 0.82 / 0.75 | 2 of 2 |
+| 43 | 3,000 | 19.8 / 27.9 | 6.9 / 7.1 | 0.55 / 0.59 | 29.4 / 40.9 | 8.4 / 10.2 | 0.79 / 0.78 | 2 of 2 |
+
+These pairs are not a third or fourth seed of the runs above. Main's trainer, patch sampler and augmentation library all differ from the pinned commit's, so they are reported here on their own and not added to the counts above.
+Two pairs, two seeds. The labelled test on the other three scrolls was not run on main.
+
+Checkpoints at step 3,000 (not uploaded): `ctl` sha256 `7a7a286ea25f9f215af4c2092b0422d97e0655d8cfac46818c754279004796de`; `rot` sha256 `eef8023e308c9f850255a5d41e19a6ac1596484a49c28479a200fed807429eb3`; `ctlb` sha256 `d421e9d78abe275b7cc03765673652527547bc844f59b289ef0ca0044eacd434`; `rotb` sha256 `99b6ba12502e0a56f6e4d810a226da7085dbf8884b7ec3c2e44a6404ba8f4e81`.
 
 ## Against what already exists
 
@@ -360,6 +641,34 @@ AUC is above the control's on at least 8 of the 10 tilted comparisons.
 
 ![five labelled surfaces, seed 43](figures/turn_seed43.png)
 
+### Third seed
+
+The labelled test a third time, with the seed-44 fine-tunes. Same rule, written before the run (20:09 IST section): it repeats if the rotation arm's AUC is above the control's on at least 8 of the 10 tilted comparisons.
+
+- Rotation above control on **10 of 10** (by 0.04 to 0.10): **it repeats**.
+- Rotation above the stock model on 5 of 10 tilted and 0 of 5 at level.
+- **Repeat check.** The stock model's 20 rows against the first run: largest AUC difference 0.0000.
+
+| Surface | Model | 0° | 15° | 30° | 45° |
+|---|---|---|---|---|---|
+| `s0841w00` | stock | 0.75 | 0.79 | 0.66 | 0.62 |
+| `s0841w00` | control, seed 44 | 0.66 | 0.73 | 0.57 | 0.52 |
+| `s0841w00` | rotation, seed 44 | 0.71 | 0.71 | 0.64 | 0.60 |
+| `s0841g1` | stock | 0.72 | 0.73 | 0.65 | 0.66 |
+| `s0841g1` | control, seed 44 | 0.64 | 0.67 | 0.60 | 0.59 |
+| `s0841g1` | rotation, seed 44 | 0.65 | 0.64 | 0.63 | 0.65 |
+| `s0841g2` | stock | 0.75 | 0.72 | 0.66 | 0.66 |
+| `s0841g2` | control, seed 44 | 0.69 | 0.65 | 0.61 | 0.56 |
+| `s0841g2` | rotation, seed 44 | 0.72 | 0.67 | 0.66 | 0.65 |
+| `s0009B` | stock | 0.80 | 0.79 | 0.71 | 0.69 |
+| `s0009B` | control, seed 44 | 0.77 | 0.75 | 0.68 | 0.66 |
+| `s0009B` | rotation, seed 44 | 0.79 | 0.78 | 0.78 | 0.75 |
+| `s0500P2` | stock | 0.73 | 0.66 | 0.64 | 0.65 |
+| `s0500P2` | control, seed 44 | 0.68 | 0.60 | 0.59 | 0.60 |
+| `s0500P2` | rotation, seed 44 | 0.70 | 0.66 | 0.66 | 0.68 |
+
+![five labelled surfaces, seed 44](figures/turn_seed44.png)
+
 ## A side probe: one block read without a mesh
 
 A reader that works on a block of the scan, with no mesh, cannot know which way the text runs on the sheet. So it meets tilted text all the time, which is where a tilt-tolerant model should matter.
@@ -393,10 +702,10 @@ the result is written back into the block, and it is compared on the held-out me
 - **A full training run.** These are 3,000-step fine-tunes of a 75,000-step model, on one scroll. Whether training from scratch with any-angle turns removes the rest of the failure is not tested here.
 - **A better reader.** At level, on scrolls outside the fine-tune, the stock model is ahead of both fine-tunes. Do not swap these checkpoints in for `ink_9um`.
 - **Angles beyond the two texts and five surfaces above.** Two known texts, mesh-turned; five labelled surfaces, image-turned.
-- **Villa's main branch.** The patch is against commit `0fb38c45`. Main now builds augmentation from `vc_reader.transforms`; the option is not ported.
+- **That the port works as the original does.** By its own rule it did with one seed of two: the fall under tilt is there both times, and the level check failed once. The port was trained twice, with two seeds, and read on the two known texts only.
 - **Letters.** Every number here is a share of pixels or an AUC. None of it says a person can read more text. The pictures are there for people to judge.
 - **The `validation.zarr` arrays** that ship with the hand labels are not used; their meaning is not documented, so scoring uses the supervision mask only.
-- **A fixed size of effect.** How far the false ink falls depends on the seed and on when the fine-tune is stopped. Over the four pairs of checkpoints read here, the "half or less" bar is met on 4, 1, 3 and 2 of 4. Two seeds are a small sample; I give no error bars.
+- **A fixed size of effect.** How far the false ink falls depends on the seed and on when the fine-tune is stopped. Over the nine pairs of checkpoints read here, the "half or less" bar is met in 18 of 36 comparisons. Three seeds are a small sample; I give no error bars.
 
 ## Doing it again
 
@@ -430,6 +739,7 @@ The `scripts/*_template.py` files are the Kaggle kernels exactly as they ran. Th
 | `results/turn_*.csv` | the labelled test, one row per surface, model, side and angle |
 | `figures/` | the charts and the side-by-side pictures |
 | `scripts/` | everything that produced the above |
+| `port/` | the same change for villa's current main, as a new preset, with its test job and the result |
 
 Checkpoints (138 MB each, not in this folder):
 
@@ -439,4 +749,6 @@ Checkpoints (138 MB each, not in this folder):
 | `rot_ckpt_003000.pth` | `75ebd4cc6208237e391bb821beca5438b8fdb07de4db6633bfae1c4e12e3431a` |
 | `ctlb_ckpt_003000.pth (seed 43)` | `edf0b7674e5b8af92ba2cc21fbd7fa4237e3ebdb06aa459007b8cf129a42290b` |
 | `rotb_ckpt_003000.pth (seed 43)` | `14fead22f29719c16c3bfe4e74c3c7c888c6fc834318f2dbfdb21d62c3e0d666` |
+| `ctlc_ckpt_003000.pth (seed 44)` | `5b444574219cd1fb7bf1d7d1817f3bc91154d11d471beb0a2ed2be4255ec05ec` |
+| `rotc_ckpt_003000.pth (seed 44)` | `b16ecd14e40197a699e5dd88158fe27b38e95bc9899bad72deb1370af0c525d8` |
 

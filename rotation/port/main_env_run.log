@@ -1,0 +1,125 @@
+[      0s] system: rc=0 0s
+[      0s]    |                total        used        free      shared  buff/cache   available
+[      0s]    | Mem:              31           0          26           0           4          30
+[      0s]    | overlay         8.0T  5.6T  2.5T  70% /
+[      0s]    | /bin/bash: line 1: nvidia-smi: command not found
+[     34s] apt: rc=0 34s
+[     34s]    | 
+[     34s]    | /sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link
+[     35s] uv_install: rc=0 1s
+[     35s]    | uv 0.14.0 (x86_64-unknown-linux-gnu)
+[     67s] clone: rc=0 32s
+[     67s]    | ecd2c46e6d4c97efb8f18b3b1e0af4cb5f66e3ce
+[     67s]    | 1.7G	.
+[    791s] uv_sync: rc=0 723s
+[    791s]    |  + unittest2==1.1.0
+[    791s]    |  + urllib3==2.7.0
+[    791s]    |  + vc-reader==0.1.0 (from file:///tmp/fl/villa/vc_reader)
+[    791s]    |  + vesuvius==0.2.4 (from file:///tmp/fl/villa/vesuvius)
+[    791s]    |  + villa-gpu-manager==0.1.0 (from file:///tmp/fl/villa/gpu_manager)
+[    791s]    |  + wandb==0.28.0
+[    791s]    |  + xyzservices==2026.3.0
+[    791s]    |  + yacs==0.1.8
+[    797s] torch: rc=0 6s
+[    797s]    | 3.14.11 2.12.1+cu130 2.4.6 cuda False 13.0
+[    797s] vc_reader: rc=0 0s
+[    797s]    | /tmp/fl/villa/vc_reader/src/vc_reader/__init__.py
+[    797s]    | Affine(degrees=Uniform(-45, 45), rotation_axes='z', p=0.7)
+[    802s] train_help: rc=0 5s
+[    802s]    | usage: python -m vesuvius.ink_detection.training.train [-h] config_path
+[    802s]    | 
+[    802s]    | Train an ink-detection model from a JSON configuration.
+[    802s]    | 
+[    802s]    | positional arguments:
+[    802s]    |   config_path
+[    802s]    | 
+[    802s]    | options:
+[    802s]    |   -h, --help   show this help message and exit
+[    811s] infer_help: rc=0 9s
+[    811s]    |                                                         [--no-compile]
+[    811s]    |                                                         [input_zarr]
+[    811s]    |                                                         [checkpoint]
+[    811s]    |                                                         [output_tiff]
+[    811s]    | 
+[    811s]    | Run ink inference on a flat surface-volume Zarr
+[    811s]    | 
+[    811s]    | positional arguments:
+[    811s]    |   input_zarr
+[    811s]    |   checkpoint
+[    811s]    |   output_tiff
+[    811s]    | 
+[    811s]    | options:
+[    811s]    |   -h, --help            show this help message and exit
+[    811s]    |   --folder FOLDER
+[    811s]    |   --checkpoint-path CHECKPOINT_PATH
+[    811s]    |   --ensemble-checkpoint ENSEMBLE_CHECKPOINT
+[    811s]    |                         Additional checkpoint whose probabilities are averaged
+[    811s]    |                         with the primary checkpoint before blending.
+[    811s]    |                         Repeatable; every member must share patch size, input
+[    811s]    |                         depth, preprocessing, and AMP dtype.
+[    811s]    |   --output-prefix OUTPUT_PREFIX
+[    811s]    |   --mask-path MASK_PATH
+[    811s]    |   --roi ROW_START ROW_STOP COL_START COL_STOP
+[    811s]    |                         Half-open output rectangle at --resolution; retain
+[    811s]    |                         original parent patches and CT context.
+[    811s]    |   --resolution RESOLUTION
+[    811s]    |   --num-workers, --workers NUM_WORKERS
+[    811s]    |   --prefetch-factor PREFETCH_FACTOR
+[    811s]    |   --max-ram-accumulation-gb MAX_RAM_ACCUMULATION_GB
+[    811s]    |                         Keep the float32 probability/weight sums in RAM when
+[    811s]    |                         they fit in this many GiB; larger outputs use
+[    811s]    |                         temporary Zarr arrays
+[    811s]    |   --loader-threads LOADER_THREADS
+[    811s]    |                         Read patches with this many threads instead of spawned
+[    811s]    |                         --num-workers processes (avoids per-worker import cost
+[    811s]    |                         on Windows)
+[    811s]    |   --chunk-cache-size CHUNK_CACHE_SIZE
+[    811s]    |                         Decoded source chunks kept per loader worker so
+[    811s]    |                         overlapping patches reuse reads (default: 0,
+[    811s]    |                         disabled); RAM use scales with chunk dimensions,
+[    811s]    |                         dtype, selected depth, and worker count
+[    811s]    |   --overlap OVERLAP     Sliding-window overlap fraction. Default: 0.5.
+[    811s]    |   --stride STRIDE
+[    811s]    |   --blend-mode {auto,constant,gaussian,hann}
+[    811s]    |                         Overlap-add importance window. 'auto' selects constant
+[    811s]    |                         without overlap, Hann otherwise.
+[    811s]    |   --layer-start LAYER_START
+[    811s]    |   --layer-end LAYER_END
+[    811s]    |   --batch-size BATCH_SIZE
+[    811s]    |   --direction {forward,reverse,both}
+[    811s]    |   --amp-dtype {auto,default,fp16,bf16}
+[    811s]    |   --tta-mirror
+[    811s]    |   --tta-batch-size TTA_BATCH_SIZE
+[    811s]    |   --device {auto,cpu,mps,cuda}
+[    811s]    |                         Device for the model. auto picks CUDA, then MPS, then
+[    811s]    |                         CPU; --gpus implies CUDA.
+[    811s]    |   --gpus GPUS
+[    811s]    |   --compile-mode COMPILE_MODE
+[    811s]    |   --no-compile
+[    812s] apply: rc=0 1s
+[    812s]    | 4 files changed, 58 insertions(+), 3 deletions(-)
+[    822s] pytest_touched: rc=0 9s
+[    822s]    | ...........................                                              [100%]
+[    822s]    | 27 passed in 6.64s
+[    894s] pytest_ink: rc=0 72s
+[    894s]    | ................ss...................................................... [ 65%]
+[    894s]    | ........................................................................ [ 82%]
+[    894s]    | ..........................................................ssss.......... [ 98%]
+[    894s]    | ......                                                                   [100%]
+[    894s]    | =============================== warnings summary ===============================
+[    894s]    | .venv/lib/python3.14/site-packages/torch/jit/_script.py:1640
+[    894s]    |   /tmp/fl/villa/vesuvius/.venv/lib/python3.14/site-packages/torch/jit/_script.py:1640: DeprecationWarning: `torch.jit.interface` is deprecated. Please use `torch.compile` instead.
+[    894s]    |     warnings.warn(
+[    894s]    | 
+[    894s]    | -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+[    896s] ckpt: rc=0 2s
+[    896s]    | -rw-r--r-- 1 root root 138360039 Dec 23 15:32 /tmp/fl/ink9um.pth
+[    896s]    | 1
+[    902s] config: rc=0 6s
+[    902s]    | checkpoint keys [('model', 'OrderedDict'), ('config', 'dict'), ('step', 'int')]
+[    902s]    | config keys ['augmentation_preset', 'augmentation_rotation_axes', 'batch_size', 'best_checkpoint_metric', 'crop_size', 'data_provenance', 'dataloader_workers', 'datasets', 'ema', 'fixed_scroll_prior', 'flat_z_window_jitter', 'grad_clip', 'image_normalization', 'in_channels', 'learning_rate', 'log_every', 'loss', 'max_amp_overflow_events', 'mixed_precision', 'mode', 'model_config', 'model_type', 'n
+[    902s]    | ACCEPTED as stored default InkConfig
+[    902s]    | ACCEPTED as stored default_any_angle InkConfig
+[    902s]    | REJECTED with the run-specific keys dropped default ValueError('fixed_scroll_prior.seed must match the training seed: None vs 42')
+[    902s]    | REJECTED with the run-specific keys dropped default_any_angle ValueError('fixed_scroll_prior.seed must match the training seed: None vs 42')
+[    902s] DONE ok {"apt": 0, "uv": 0, "clone": 0, "sync": 0, "torch": 0, "vc_reader": 0, "train_help": 0, "infer_help": 0, "apply": 0, "pytest_touched": 0, "pytest_ink": 0, "ckpt": 0, "config": 0}

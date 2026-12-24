@@ -1,0 +1,19 @@
+{
+ "main": "ecd2c46e6d4c97efb8f18b3b1e0af4cb5f66e3ce",
+ "steps": {
+  "apt": 0,
+  "uv": 0,
+  "clone": 0,
+  "sync": 0,
+  "torch": 0,
+  "vc_reader": 0,
+  "train_help": 0,
+  "infer_help": 0,
+  "apply": 0,
+  "pytest_touched": 0,
+  "pytest_ink": 0,
+  "ckpt": 0,
+  "config": 0
+ },
+ "verdict": "ok"
+}

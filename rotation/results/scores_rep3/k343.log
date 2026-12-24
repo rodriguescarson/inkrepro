@@ -1,0 +1,136 @@
+=== k343_L5_lvx
+letters matched (share of each box's points within 6 voxels of the patch): 1:0.96 2:1.00 3:1.00 4:0.95 5:0.98 6:1.00 7:1.00 8:0.87 9:0.75 10:0.97 11:1.00 12:0.80 13:0.76 14:0.75 15:0.68 16:0.62 17:0.14 18:0.02
+letter pixels 1838511, band pixels 7326683
+  >=128 in/band 0.048/0.059  >=170 in/band 0.009/0.009  >=200 in 0.0001  auc 0.429  k343_L5_lvx__b43__d+0.tif
+  >=128 in/band 0.168/0.067  >=170 in/band 0.074/0.013  >=200 in 0.0087  auc 0.525  k343_L5_lvx__b43__d+0_reverse.tif
+  >=128 in/band 0.033/0.071  >=170 in/band 0.003/0.013  >=200 in 0.0000  auc 0.407  k343_L5_lvx__base__d+0.tif
+  >=128 in/band 0.178/0.073  >=170 in/band 0.080/0.013  >=200 in 0.0086  auc 0.538  k343_L5_lvx__base__d+0_reverse.tif
+  >=128 in/band 0.057/0.119  >=170 in/band 0.010/0.027  >=200 in 0.0001  auc 0.420  k343_L5_lvx__ctls03000__d+0.tif
+  >=128 in/band 0.202/0.105  >=170 in/band 0.085/0.026  >=200 in 0.0094  auc 0.542  k343_L5_lvx__ctls03000__d+0_reverse.tif
+  >=128 in/band 0.059/0.081  >=170 in/band 0.010/0.015  >=200 in 0.0000  auc 0.444  k343_L5_lvx__rots03000__d+0.tif
+  >=128 in/band 0.258/0.083  >=170 in/band 0.116/0.015  >=200 in 0.0133  auc 0.596  k343_L5_lvx__rots03000__d+0_reverse.tif
+=== k343_L5_m15
+letters matched (share of each box's points within 6 voxels of the patch): 1:0.96 2:1.00 3:1.00 4:0.94 5:0.98 6:1.00 7:1.00 8:0.87 9:0.75 10:0.97 11:1.00 12:0.79 13:0.76 14:0.76 15:0.68 16:0.62 17:0.14 18:0.02
+letter pixels 1853133, band pixels 7274780
+  >=128 in/band 0.099/0.082  >=170 in/band 0.012/0.014  >=200 in 0.0000  auc 0.545  k343_L5_m15__b43__d+0.tif
+  >=128 in/band 0.278/0.102  >=170 in/band 0.105/0.019  >=200 in 0.0089  auc 0.621  k343_L5_m15__b43__d+0_reverse.tif
+  >=128 in/band 0.077/0.101  >=170 in/band 0.013/0.019  >=200 in 0.0001  auc 0.507  k343_L5_m15__base__d+0.tif
+  >=128 in/band 0.283/0.112  >=170 in/band 0.117/0.023  >=200 in 0.0102  auc 0.643  k343_L5_m15__base__d+0_reverse.tif
+  >=128 in/band 0.140/0.150  >=170 in/band 0.025/0.033  >=200 in 0.0008  auc 0.506  k343_L5_m15__ctls03000__d+0.tif
+  >=128 in/band 0.333/0.168  >=170 in/band 0.151/0.045  >=200 in 0.0136  auc 0.619  k343_L5_m15__ctls03000__d+0_reverse.tif
+  >=128 in/band 0.057/0.089  >=170 in/band 0.008/0.015  >=200 in 0.0001  auc 0.469  k343_L5_m15__rots03000__d+0.tif
+  >=128 in/band 0.301/0.105  >=170 in/band 0.138/0.023  >=200 in 0.0125  auc 0.626  k343_L5_m15__rots03000__d+0_reverse.tif
+=== k343_L5_m30
+letters matched (share of each box's points within 6 voxels of the patch): 1:0.96 2:1.00 3:1.00 4:0.95 5:0.98 6:1.00 7:1.00 8:0.87 9:0.76 10:0.97 11:1.00 12:0.80 13:0.76 14:0.76 15:0.68 16:0.62 17:0.14 18:0.02
+letter pixels 1856316, band pixels 7249616
+  >=128 in/band 0.210/0.149  >=170 in/band 0.037/0.029  >=200 in 0.0003  auc 0.610  k343_L5_m30__b43__d+0.tif
+  >=128 in/band 0.436/0.153  >=170 in/band 0.181/0.034  >=200 in 0.0054  auc 0.724  k343_L5_m30__b43__d+0_reverse.tif
+  >=128 in/band 0.268/0.167  >=170 in/band 0.059/0.038  >=200 in 0.0014  auc 0.628  k343_L5_m30__base__d+0.tif
+  >=128 in/band 0.454/0.176  >=170 in/band 0.204/0.041  >=200 in 0.0133  auc 0.712  k343_L5_m30__base__d+0_reverse.tif
+  >=128 in/band 0.370/0.249  >=170 in/band 0.110/0.065  >=200 in 0.0026  auc 0.619  k343_L5_m30__ctls03000__d+0.tif
+  >=128 in/band 0.514/0.262  >=170 in/band 0.242/0.076  >=200 in 0.0174  auc 0.682  k343_L5_m30__ctls03000__d+0_reverse.tif
+  >=128 in/band 0.123/0.109  >=170 in/band 0.021/0.019  >=200 in 0.0002  auc 0.532  k343_L5_m30__rots03000__d+0.tif
+  >=128 in/band 0.341/0.127  >=170 in/band 0.155/0.029  >=200 in 0.0094  auc 0.646  k343_L5_m30__rots03000__d+0_reverse.tif
+=== k343_L5_m45
+letters matched (share of each box's points within 6 voxels of the patch): 1:0.96 2:1.00 3:1.00 4:0.95 5:0.98 6:1.00 7:1.00 8:0.87 9:0.75 10:0.97 11:1.00 12:0.79 13:0.76 14:0.76 15:0.68 16:0.62 17:0.14 18:0.02
+letter pixels 1856296, band pixels 7106892
+  >=128 in/band 0.271/0.164  >=170 in/band 0.056/0.034  >=200 in 0.0009  auc 0.630  k343_L5_m45__b43__d+0.tif
+  >=128 in/band 0.486/0.174  >=170 in/band 0.187/0.042  >=200 in 0.0057  auc 0.723  k343_L5_m45__b43__d+0_reverse.tif
+  >=128 in/band 0.262/0.188  >=170 in/band 0.066/0.040  >=200 in 0.0025  auc 0.592  k343_L5_m45__base__d+0.tif
+  >=128 in/band 0.503/0.196  >=170 in/band 0.238/0.046  >=200 in 0.0123  auc 0.724  k343_L5_m45__base__d+0_reverse.tif
+  >=128 in/band 0.360/0.267  >=170 in/band 0.111/0.075  >=200 in 0.0044  auc 0.591  k343_L5_m45__ctls03000__d+0.tif
+  >=128 in/band 0.540/0.260  >=170 in/band 0.271/0.078  >=200 in 0.0153  auc 0.701  k343_L5_m45__ctls03000__d+0_reverse.tif
+  >=128 in/band 0.141/0.119  >=170 in/band 0.026/0.022  >=200 in 0.0001  auc 0.527  k343_L5_m45__rots03000__d+0.tif
+  >=128 in/band 0.391/0.140  >=170 in/band 0.172/0.029  >=200 in 0.0096  auc 0.673  k343_L5_m45__rots03000__d+0_reverse.tif
+=== k343_L5_lvx
+letters matched (share of each box's points within 6 voxels of the patch): 1:0.96 2:1.00 3:1.00 4:0.95 5:0.98 6:1.00 7:1.00 8:0.87 9:0.75 10:0.97 11:1.00 12:0.80 13:0.76 14:0.75 15:0.68 16:0.62 17:0.14 18:0.02
+letter pixels 1838511, band pixels 7326683
+  >=128 in/band 0.056/0.103  >=170 in/band 0.011/0.021  >=200 in 0.0000  auc 0.422  k343_L5_lvx__ctlbs01000__d+0.tif
+  >=128 in/band 0.192/0.102  >=170 in/band 0.074/0.019  >=200 in 0.0077  auc 0.535  k343_L5_lvx__ctlbs01000__d+0_reverse.tif
+  >=128 in/band 0.075/0.131  >=170 in/band 0.019/0.030  >=200 in 0.0007  auc 0.427  k343_L5_lvx__ctlbs02000__d+0.tif
+  >=128 in/band 0.202/0.111  >=170 in/band 0.082/0.026  >=200 in 0.0109  auc 0.528  k343_L5_lvx__ctlbs02000__d+0_reverse.tif
+  >=128 in/band 0.065/0.117  >=170 in/band 0.009/0.027  >=200 in 0.0001  auc 0.440  k343_L5_lvx__ctlcs01000__d+0.tif
+  >=128 in/band 0.221/0.100  >=170 in/band 0.094/0.026  >=200 in 0.0130  auc 0.564  k343_L5_lvx__ctlcs01000__d+0_reverse.tif
+  >=128 in/band 0.076/0.118  >=170 in/band 0.012/0.029  >=200 in 0.0000  auc 0.438  k343_L5_lvx__ctlcs02000__d+0.tif
+  >=128 in/band 0.224/0.104  >=170 in/band 0.091/0.027  >=200 in 0.0106  auc 0.559  k343_L5_lvx__ctlcs02000__d+0_reverse.tif
+  >=128 in/band 0.067/0.115  >=170 in/band 0.010/0.028  >=200 in 0.0001  auc 0.428  k343_L5_lvx__ctlcs03000__d+0.tif
+  >=128 in/band 0.215/0.103  >=170 in/band 0.092/0.027  >=200 in 0.0107  auc 0.556  k343_L5_lvx__ctlcs03000__d+0_reverse.tif
+  >=128 in/band 0.086/0.102  >=170 in/band 0.013/0.018  >=200 in 0.0000  auc 0.447  k343_L5_lvx__rotbs01000__d+0.tif
+  >=128 in/band 0.287/0.108  >=170 in/band 0.127/0.021  >=200 in 0.0129  auc 0.594  k343_L5_lvx__rotbs01000__d+0_reverse.tif
+  >=128 in/band 0.107/0.126  >=170 in/band 0.018/0.022  >=200 in 0.0000  auc 0.448  k343_L5_lvx__rotbs02000__d+0.tif
+  >=128 in/band 0.328/0.133  >=170 in/band 0.145/0.024  >=200 in 0.0169  auc 0.603  k343_L5_lvx__rotbs02000__d+0_reverse.tif
+  >=128 in/band 0.069/0.079  >=170 in/band 0.006/0.012  >=200 in 0.0000  auc 0.452  k343_L5_lvx__rotcs01000__d+0.tif
+  >=128 in/band 0.252/0.080  >=170 in/band 0.099/0.012  >=200 in 0.0090  auc 0.577  k343_L5_lvx__rotcs01000__d+0_reverse.tif
+  >=128 in/band 0.094/0.103  >=170 in/band 0.016/0.019  >=200 in 0.0001  auc 0.444  k343_L5_lvx__rotcs02000__d+0.tif
+  >=128 in/band 0.291/0.103  >=170 in/band 0.128/0.020  >=200 in 0.0167  auc 0.591  k343_L5_lvx__rotcs02000__d+0_reverse.tif
+  >=128 in/band 0.079/0.093  >=170 in/band 0.011/0.017  >=200 in 0.0000  auc 0.446  k343_L5_lvx__rotcs03000__d+0.tif
+  >=128 in/band 0.278/0.098  >=170 in/band 0.114/0.018  >=200 in 0.0132  auc 0.591  k343_L5_lvx__rotcs03000__d+0_reverse.tif
+=== k343_L5_m15
+letters matched (share of each box's points within 6 voxels of the patch): 1:0.96 2:1.00 3:1.00 4:0.94 5:0.98 6:1.00 7:1.00 8:0.87 9:0.75 10:0.97 11:1.00 12:0.79 13:0.76 14:0.76 15:0.68 16:0.62 17:0.14 18:0.02
+letter pixels 1853133, band pixels 7274780
+  >=128 in/band 0.150/0.136  >=170 in/band 0.028/0.028  >=200 in 0.0012  auc 0.533  k343_L5_m15__ctlbs01000__d+0.tif
+  >=128 in/band 0.337/0.163  >=170 in/band 0.148/0.039  >=200 in 0.0133  auc 0.647  k343_L5_m15__ctlbs01000__d+0_reverse.tif
+  >=128 in/band 0.159/0.163  >=170 in/band 0.033/0.040  >=200 in 0.0012  auc 0.512  k343_L5_m15__ctlbs02000__d+0.tif
+  >=128 in/band 0.317/0.181  >=170 in/band 0.147/0.052  >=200 in 0.0162  auc 0.604  k343_L5_m15__ctlbs02000__d+0_reverse.tif
+  >=128 in/band 0.165/0.167  >=170 in/band 0.035/0.041  >=200 in 0.0014  auc 0.531  k343_L5_m15__ctlcs01000__d+0.tif
+  >=128 in/band 0.367/0.176  >=170 in/band 0.162/0.051  >=200 in 0.0172  auc 0.653  k343_L5_m15__ctlcs01000__d+0_reverse.tif
+  >=128 in/band 0.164/0.158  >=170 in/band 0.037/0.039  >=200 in 0.0008  auc 0.520  k343_L5_m15__ctlcs02000__d+0.tif
+  >=128 in/band 0.342/0.168  >=170 in/band 0.152/0.048  >=200 in 0.0163  auc 0.641  k343_L5_m15__ctlcs02000__d+0_reverse.tif
+  >=128 in/band 0.147/0.152  >=170 in/band 0.035/0.037  >=200 in 0.0006  auc 0.510  k343_L5_m15__ctlcs03000__d+0.tif
+  >=128 in/band 0.331/0.168  >=170 in/band 0.154/0.047  >=200 in 0.0147  auc 0.632  k343_L5_m15__ctlcs03000__d+0_reverse.tif
+  >=128 in/band 0.104/0.118  >=170 in/band 0.013/0.020  >=200 in 0.0000  auc 0.477  k343_L5_m15__rotbs01000__d+0.tif
+  >=128 in/band 0.339/0.144  >=170 in/band 0.151/0.033  >=200 in 0.0149  auc 0.633  k343_L5_m15__rotbs01000__d+0_reverse.tif
+  >=128 in/band 0.124/0.143  >=170 in/band 0.014/0.028  >=200 in 0.0001  auc 0.482  k343_L5_m15__rotbs02000__d+0.tif
+  >=128 in/band 0.361/0.164  >=170 in/band 0.177/0.036  >=200 in 0.0184  auc 0.631  k343_L5_m15__rotbs02000__d+0_reverse.tif
+  >=128 in/band 0.073/0.095  >=170 in/band 0.009/0.015  >=200 in 0.0001  auc 0.483  k343_L5_m15__rotcs01000__d+0.tif
+  >=128 in/band 0.306/0.105  >=170 in/band 0.131/0.019  >=200 in 0.0096  auc 0.612  k343_L5_m15__rotcs01000__d+0_reverse.tif
+  >=128 in/band 0.102/0.124  >=170 in/band 0.016/0.021  >=200 in 0.0000  auc 0.473  k343_L5_m15__rotcs02000__d+0.tif
+  >=128 in/band 0.351/0.134  >=170 in/band 0.165/0.028  >=200 in 0.0168  auc 0.629  k343_L5_m15__rotcs02000__d+0_reverse.tif
+  >=128 in/band 0.079/0.111  >=170 in/band 0.011/0.019  >=200 in 0.0000  auc 0.467  k343_L5_m15__rotcs03000__d+0.tif
+  >=128 in/band 0.327/0.129  >=170 in/band 0.152/0.026  >=200 in 0.0149  auc 0.626  k343_L5_m15__rotcs03000__d+0_reverse.tif
+=== k343_L5_m30
+letters matched (share of each box's points within 6 voxels of the patch): 1:0.96 2:1.00 3:1.00 4:0.95 5:0.98 6:1.00 7:1.00 8:0.87 9:0.76 10:0.97 11:1.00 12:0.80 13:0.76 14:0.76 15:0.68 16:0.62 17:0.14 18:0.02
+letter pixels 1856316, band pixels 7249616
+  >=128 in/band 0.369/0.229  >=170 in/band 0.103/0.060  >=200 in 0.0042  auc 0.636  k343_L5_m30__ctlbs01000__d+0.tif
+  >=128 in/band 0.525/0.260  >=170 in/band 0.227/0.076  >=200 in 0.0175  auc 0.697  k343_L5_m30__ctlbs01000__d+0_reverse.tif
+  >=128 in/band 0.340/0.253  >=170 in/band 0.104/0.066  >=200 in 0.0043  auc 0.580  k343_L5_m30__ctlbs02000__d+0.tif
+  >=128 in/band 0.491/0.279  >=170 in/band 0.231/0.084  >=200 in 0.0148  auc 0.653  k343_L5_m30__ctlbs02000__d+0_reverse.tif
+  >=128 in/band 0.399/0.274  >=170 in/band 0.116/0.081  >=200 in 0.0038  auc 0.619  k343_L5_m30__ctlcs01000__d+0.tif
+  >=128 in/band 0.560/0.302  >=170 in/band 0.283/0.096  >=200 in 0.0252  auc 0.685  k343_L5_m30__ctlcs01000__d+0_reverse.tif
+  >=128 in/band 0.417/0.269  >=170 in/band 0.140/0.077  >=200 in 0.0052  auc 0.625  k343_L5_m30__ctlcs02000__d+0.tif
+  >=128 in/band 0.537/0.280  >=170 in/band 0.262/0.092  >=200 in 0.0255  auc 0.680  k343_L5_m30__ctlcs02000__d+0_reverse.tif
+  >=128 in/band 0.377/0.257  >=170 in/band 0.125/0.071  >=200 in 0.0038  auc 0.613  k343_L5_m30__ctlcs03000__d+0.tif
+  >=128 in/band 0.530/0.275  >=170 in/band 0.252/0.088  >=200 in 0.0197  auc 0.679  k343_L5_m30__ctlcs03000__d+0_reverse.tif
+  >=128 in/band 0.201/0.151  >=170 in/band 0.033/0.027  >=200 in 0.0000  auc 0.564  k343_L5_m30__rotbs01000__d+0.tif
+  >=128 in/band 0.427/0.183  >=170 in/band 0.189/0.043  >=200 in 0.0144  auc 0.665  k343_L5_m30__rotbs01000__d+0_reverse.tif
+  >=128 in/band 0.196/0.154  >=170 in/band 0.042/0.031  >=200 in 0.0002  auc 0.549  k343_L5_m30__rotbs02000__d+0.tif
+  >=128 in/band 0.426/0.183  >=170 in/band 0.187/0.042  >=200 in 0.0127  auc 0.655  k343_L5_m30__rotbs02000__d+0_reverse.tif
+  >=128 in/band 0.132/0.118  >=170 in/band 0.019/0.020  >=200 in 0.0000  auc 0.555  k343_L5_m30__rotcs01000__d+0.tif
+  >=128 in/band 0.383/0.135  >=170 in/band 0.163/0.026  >=200 in 0.0076  auc 0.666  k343_L5_m30__rotcs01000__d+0_reverse.tif
+  >=128 in/band 0.180/0.156  >=170 in/band 0.034/0.028  >=200 in 0.0003  auc 0.547  k343_L5_m30__rotcs02000__d+0.tif
+  >=128 in/band 0.402/0.178  >=170 in/band 0.187/0.038  >=200 in 0.0150  auc 0.641  k343_L5_m30__rotcs02000__d+0_reverse.tif
+  >=128 in/band 0.145/0.131  >=170 in/band 0.030/0.026  >=200 in 0.0001  auc 0.538  k343_L5_m30__rotcs03000__d+0.tif
+  >=128 in/band 0.375/0.160  >=170 in/band 0.171/0.035  >=200 in 0.0108  auc 0.640  k343_L5_m30__rotcs03000__d+0_reverse.tif
+=== k343_L5_m45
+letters matched (share of each box's points within 6 voxels of the patch): 1:0.96 2:1.00 3:1.00 4:0.95 5:0.98 6:1.00 7:1.00 8:0.87 9:0.75 10:0.97 11:1.00 12:0.79 13:0.76 14:0.76 15:0.68 16:0.62 17:0.14 18:0.02
+letter pixels 1856296, band pixels 7106892
+  >=128 in/band 0.369/0.247  >=170 in/band 0.109/0.062  >=200 in 0.0072  auc 0.610  k343_L5_m45__ctlbs01000__d+0.tif
+  >=128 in/band 0.537/0.265  >=170 in/band 0.253/0.078  >=200 in 0.0158  auc 0.692  k343_L5_m45__ctlbs01000__d+0_reverse.tif
+  >=128 in/band 0.351/0.286  >=170 in/band 0.112/0.086  >=200 in 0.0046  auc 0.558  k343_L5_m45__ctlbs02000__d+0.tif
+  >=128 in/band 0.534/0.287  >=170 in/band 0.270/0.091  >=200 in 0.0160  auc 0.667  k343_L5_m45__ctlbs02000__d+0_reverse.tif
+  >=128 in/band 0.420/0.303  >=170 in/band 0.149/0.091  >=200 in 0.0083  auc 0.602  k343_L5_m45__ctlcs01000__d+0.tif
+  >=128 in/band 0.584/0.297  >=170 in/band 0.311/0.096  >=200 in 0.0226  auc 0.699  k343_L5_m45__ctlcs01000__d+0_reverse.tif
+  >=128 in/band 0.427/0.299  >=170 in/band 0.148/0.094  >=200 in 0.0069  auc 0.603  k343_L5_m45__ctlcs02000__d+0.tif
+  >=128 in/band 0.571/0.289  >=170 in/band 0.303/0.096  >=200 in 0.0228  auc 0.693  k343_L5_m45__ctlcs02000__d+0_reverse.tif
+  >=128 in/band 0.398/0.286  >=170 in/band 0.133/0.087  >=200 in 0.0059  auc 0.591  k343_L5_m45__ctlcs03000__d+0.tif
+  >=128 in/band 0.558/0.282  >=170 in/band 0.296/0.092  >=200 in 0.0171  auc 0.692  k343_L5_m45__ctlcs03000__d+0_reverse.tif
+  >=128 in/band 0.221/0.177  >=170 in/band 0.043/0.032  >=200 in 0.0001  auc 0.563  k343_L5_m45__rotbs01000__d+0.tif
+  >=128 in/band 0.481/0.196  >=170 in/band 0.214/0.047  >=200 in 0.0125  auc 0.687  k343_L5_m45__rotbs01000__d+0_reverse.tif
+  >=128 in/band 0.205/0.171  >=170 in/band 0.038/0.032  >=200 in 0.0002  auc 0.529  k343_L5_m45__rotbs02000__d+0.tif
+  >=128 in/band 0.469/0.186  >=170 in/band 0.222/0.041  >=200 in 0.0133  auc 0.678  k343_L5_m45__rotbs02000__d+0_reverse.tif
+  >=128 in/band 0.162/0.138  >=170 in/band 0.025/0.019  >=200 in 0.0001  auc 0.538  k343_L5_m45__rotcs01000__d+0.tif
+  >=128 in/band 0.424/0.144  >=170 in/band 0.184/0.026  >=200 in 0.0064  auc 0.693  k343_L5_m45__rotcs01000__d+0_reverse.tif
+  >=128 in/band 0.193/0.179  >=170 in/band 0.038/0.033  >=200 in 0.0002  auc 0.523  k343_L5_m45__rotcs02000__d+0.tif
+  >=128 in/band 0.448/0.187  >=170 in/band 0.207/0.044  >=200 in 0.0117  auc 0.672  k343_L5_m45__rotcs02000__d+0_reverse.tif
+  >=128 in/band 0.156/0.151  >=170 in/band 0.034/0.027  >=200 in 0.0000  auc 0.512  k343_L5_m45__rotcs03000__d+0.tif
+  >=128 in/band 0.410/0.164  >=170 in/band 0.189/0.036  >=200 in 0.0088  auc 0.665  k343_L5_m45__rotcs03000__d+0_reverse.tif

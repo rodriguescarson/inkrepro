@@ -201,3 +201,105 @@ tested on. It shows whether the idea can work here. It does not show that it wor
 
 To run: frame C with the stock model and with `rot`. Reported next to frames A and B, with the same two numbers
 (r with the ordinary read; share at 128 or more in the blank layer order). No pass or fail rule.
+
+## Added 23 Dec 2026, 20:09 IST (after both seeds and both labelled tests, and after the write-up went public; before the third-seed run exists)
+
+Nothing above is changed. What is known now, so that nothing below is mistaken for a prediction made blind:
+
+- Seed 42 at step 3,000: P1 on 3 of 4 comparisons, G1 on both texts. Verdict: Partial.
+- Seed 43 at step 3,000: P1 on 2 of 4, G1 on both texts. By the 05:44 rule it does not replicate.
+- Over the two seeds the rotation arm's Bk is below its control's in 8 of 8 comparisons, by 15 to 25 points.
+- Seed 42 at steps 1,000 and 2,000: P1 on 4 of 4 and 1 of 4.
+- Labelled test: the rotation arm's AUC is above its control's on 10 of 10 tilted comparisons with each seed.
+
+Three follow-ups, decided now, before any of them exists:
+
+1. **Third fine-tune seed.** Both arms are trained again with training seed 44 (`ctlc`, `rotc`); same start checkpoint,
+   data, steps, batch and learning rate. They are read on the same eight renders and scored with the same scorers.
+   - At step 3,000, P1, P2, G1 and G2 are applied to seed 44 exactly as written above and reported on its own.
+   - No outcome of this run changes an earlier verdict. Seed 42 stays Partial and seed 43 stays "does not replicate".
+   - Direction: the write-up keeps the sentence "lower in every comparison" only if `rotc` Bk is below `ctlc` Bk at 30°
+     and 45° on both texts (4 of 4). If any of the four goes the other way, the short answer says so.
+   - Size: the number of comparisons that meet "half or less" is reported over the three seeds as a count out of 12,
+     with the range of the gap (`ctl` Bk minus `rot` Bk) and of the ratio. The largest same-arm spread is recomputed
+     over three seeds.
+2. **Every saved checkpoint.** Seed 43's checkpoints at 1,000 and 2,000 steps and seed 44's at 1,000 and 2,000 steps are
+   read on the same renders. With the ones already read this gives nine pairs (three seeds × three steps). Reported as
+   one table: P1 count per pair, the gap in each of the 36 comparisons, and in how many of the 36 the rotation arm is
+   lower. No checkpoint is chosen from it and no test is attached to it.
+3. **Third labelled test.** The seed-44 fine-tunes at step 3,000 and the stock model, on the same five surfaces at 0°,
+   15°, 30° and 45°, with the same windows rule and scoring code. Rule, as at 07:20: it replicates if `rotc`'s
+   written-face AUC is above `ctlc`'s on at least 8 of the 10 tilted comparisons. The stock model's rows are compared
+   with the first run as a repeat check.
+
+Not decided here and not claimed: whether a full-length training run with the rotation removes the rest of the effect.
+
+## Added 23 Dec 2026, 21:28 IST (after the port's tests and a four-step dry run on CPU; before any model has been trained with the port)
+
+Nothing above is changed. The change has been ported to villa's current main (commit `ecd2c46e6d4c97efb8f18b3b1e0af4cb5f66e3ce`)
+as a new augmentation preset, `default_any_angle` (`port/main_port.patch`). What is known now, so that nothing below is
+mistaken for a prediction made blind:
+
+- The port passes its own checks and villa's ink tests on CPU (430 passed, 8 skipped, 0 failed).
+- A dry run on CPU trained both arms for 4 steps at batch 2 and read one render, to show that every step runs on main.
+  No number from that dry run is used anywhere.
+- No model has been trained with the port, and no ink map from one exists.
+
+Follow-up, decided now: **a matched pair on villa's current main.**
+
+- Both arms start from the same public checkpoint (`ink_9um`, seed 42, step 75,000) and train on the same five PHerc. 0139
+  segments for 3,000 steps at batch 64, learning rate × 0.2, fp16, training seed 42, with main's trainer.
+- The only difference is one config value: `augmentation_preset` is `default` in the control arm and `default_any_angle`
+  in the rotation arm. Both arms run the same patched tree.
+- Both are read at step 3,000 on the same eight renders with main's reader (both directions, overlap 0.5, Hann window,
+  17 layers), and scored with the same two scorers. The two published start checkpoints are read with main's reader too.
+
+Rules:
+
+1. P1, P2, G1 and G2 are applied as written above and reported for this pair on its own. The floor is the two start
+   checkpoints as read by main's reader.
+2. **"The port reproduces the effect"** = the rotation arm's Bk is below the control's at 30° and 45° on both texts
+   (4 of 4), by at least 10 points each time, and G1 holds on both texts. Why 10 points: over the 16 comparisons read so
+   far the smallest gap is 13.4 points, the largest movement of one arm between seeds is 5 points, and the two start
+   checkpoints differ by up to 7. If the rule is not met, the write-up says the port does not reproduce the effect, and
+   the recommendation is limited to the code that was tested.
+3. **Reader check.** The seed-42 start checkpoint as read by main's reader, against the same checkpoint as read by the
+   pinned reader in the first run: W and Bk at four angles on two texts, 16 numbers. The largest difference is reported.
+   If it is above 2 points, the write-up says the two readers differ, and this pair is compared only with numbers read
+   by main's reader.
+4. This pair is not a seed replicate. Main's trainer, sampler and augmentation library all differ from the pinned
+   commit's, so it is reported apart from the three seeds and is not added to their counts.
+5. The checkpoints at 1,000 and 2,000 steps are saved. If they are read later they are reported only.
+
+## Added 24 Dec 2026, 01:06 IST (after the first pair on villa's main was scored; before a second pair on main exists)
+
+Nothing above is changed. What is known now, so that nothing below is mistaken for a prediction made blind:
+
+- First pair on main (training seed 42), step 3,000. The rotation arm's Bk is below the control's at 30° and 45° on both
+  texts, by 13.0 to 18.8 points (4 of 4 at 10 points or more). G1 fails on both texts: at level the rotation arm's Bk
+  is 8.7 against a limit of 8.4 on PHerc. 0343, and 11.4 against 10.1 on PHerc. 0211. So by rule 2 of the 21:28 section
+  **the port does not reproduce the effect.** P1 holds on 2 of 4, P2 on 3 of 4, G2 on 4 of 4.
+- Reader check (rule 3 of that section): the largest of the 16 differences is 0.0 points. The two readers agree.
+- At the pinned commit, G1 failed for the seed-42 pair at step 2,000 and held for the other three pairs read so far.
+- The third seed at the pinned commit (seed 44) is still training. None of its numbers has been seen.
+
+Follow-up, decided now: **a second pair on villa's main, training seed 43** (`ctlb`, `rotb`). Same commit, same patched
+tree, same start checkpoint, data, steps, batch and learning rate as the first pair on main; the two arms again differ
+only in `augmentation_preset`. Read at step 3,000 on the same eight renders with main's reader, scored with the same
+two scorers. The floor is the two start checkpoints as read by main's reader in the first run on main.
+
+1. P1, P2, G1, G2 and rule 2 of the 21:28 section (4 of 4 gaps of at least 10 points, and G1 on both texts) are applied
+   to this pair on its own.
+2. No outcome changes the first pair's result. It stays "does not reproduce the effect".
+3. **"The level cost repeats"** = G1 fails on at least one text for this pair too. If it does, the write-up says that
+   on main the rotation arm called more ink on the blank side at level than the rule allows, with both seeds, and the
+   recommendation stays limited to the code at the pinned commit. If G1 holds on both texts, the write-up says the
+   level check failed with one seed of two on main and gives both.
+4. **"The tilt effect on main repeats"** = all four gaps of this pair are 10 points or more.
+5. Over the two pairs on main the write-up gives counts only: gaps of 10 points or more out of 8, and G1 checks passed
+   out of 4. The pairs on main are still not added to the counts for the pinned commit.
+6. Every saved checkpoint on main (first pair at 1,000 and 2,000 steps; second pair at 1,000, 2,000 and 3,000) is read
+   on the same renders: six pairs. Reported as one table, like the nine pairs at the pinned commit. No checkpoint is
+   chosen from it and no test is attached to it.
+7. Decided after seeing the first pair, so it is a description and not a test: at level, the written-face AUC that
+   the two scorers already print is reported for both arms of every pair on main. No rule is attached.

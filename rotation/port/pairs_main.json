@@ -1,0 +1,391 @@
+{
+ "rows": [
+  {
+   "seed": 42,
+   "step": 1000,
+   "cmp": {
+    "0343|30": {
+     "ctl": 38.4,
+     "rot": 25.3,
+     "gap": 13.1,
+     "ratio": 0.659,
+     "half": false
+    },
+    "0343|45": {
+     "ctl": 36.1,
+     "rot": 26.0,
+     "gap": 10.1,
+     "ratio": 0.72,
+     "half": false
+    },
+    "0211|30": {
+     "ctl": 36.5,
+     "rot": 35.5,
+     "gap": 1.0,
+     "ratio": 0.973,
+     "half": false
+    },
+    "0211|45": {
+     "ctl": 43.0,
+     "rot": 40.0,
+     "gap": 3.0,
+     "ratio": 0.93,
+     "half": false
+    }
+   },
+   "half": 0,
+   "lower": 4,
+   "g1": false,
+   "ge10": 2,
+   "g1_text": {
+    "0343": false,
+    "0211": false
+   },
+   "level": {
+    "0343": {
+     "ctl_W": 18.8,
+     "rot_W": 32.9,
+     "ctl_B": 7.0,
+     "rot_B": 12.5,
+     "ctl_auc": 0.526,
+     "rot_auc": 0.591
+    },
+    "0211": {
+     "ctl_W": 25.5,
+     "rot_W": 47.0,
+     "ctl_B": 7.7,
+     "rot_B": 18.6,
+     "ctl_auc": 0.833,
+     "rot_auc": 0.847
+    }
+   }
+  },
+  {
+   "seed": 42,
+   "step": 2000,
+   "cmp": {
+    "0343|30": {
+     "ctl": 37.8,
+     "rot": 20.3,
+     "gap": 17.5,
+     "ratio": 0.537,
+     "half": false
+    },
+    "0343|45": {
+     "ctl": 36.9,
+     "rot": 20.1,
+     "gap": 16.8,
+     "ratio": 0.545,
+     "half": false
+    },
+    "0211|30": {
+     "ctl": 40.0,
+     "rot": 28.4,
+     "gap": 11.6,
+     "ratio": 0.71,
+     "half": false
+    },
+    "0211|45": {
+     "ctl": 46.6,
+     "rot": 32.4,
+     "gap": 14.2,
+     "ratio": 0.695,
+     "half": false
+    }
+   },
+   "half": 0,
+   "lower": 4,
+   "g1": false,
+   "ge10": 4,
+   "g1_text": {
+    "0343": false,
+    "0211": false
+   },
+   "level": {
+    "0343": {
+     "ctl_W": 22.9,
+     "rot_W": 31.7,
+     "ctl_B": 7.7,
+     "rot_B": 11.8,
+     "ctl_auc": 0.533,
+     "rot_auc": 0.591
+    },
+    "0211": {
+     "ctl_W": 31.0,
+     "rot_W": 46.5,
+     "ctl_B": 9.5,
+     "rot_B": 15.2,
+     "ctl_auc": 0.8,
+     "rot_auc": 0.815
+    }
+   }
+  },
+  {
+   "seed": 42,
+   "step": 3000,
+   "cmp": {
+    "0343|30": {
+     "ctl": 34.9,
+     "rot": 16.1,
+     "gap": 18.8,
+     "ratio": 0.461,
+     "half": true
+    },
+    "0343|45": {
+     "ctl": 34.0,
+     "rot": 16.6,
+     "gap": 17.4,
+     "ratio": 0.488,
+     "half": true
+    },
+    "0211|30": {
+     "ctl": 36.2,
+     "rot": 23.2,
+     "gap": 13.0,
+     "ratio": 0.641,
+     "half": false
+    },
+    "0211|45": {
+     "ctl": 42.5,
+     "rot": 27.0,
+     "gap": 15.5,
+     "ratio": 0.635,
+     "half": false
+    }
+   },
+   "half": 2,
+   "lower": 4,
+   "g1": false,
+   "ge10": 4,
+   "g1_text": {
+    "0343": false,
+    "0211": false
+   },
+   "level": {
+    "0343": {
+     "ctl_W": 20.8,
+     "rot_W": 28.6,
+     "ctl_B": 6.4,
+     "rot_B": 8.7,
+     "ctl_auc": 0.536,
+     "rot_auc": 0.586
+    },
+    "0211": {
+     "ctl_W": 28.5,
+     "rot_W": 42.9,
+     "ctl_B": 8.1,
+     "rot_B": 11.4,
+     "ctl_auc": 0.761,
+     "rot_auc": 0.797
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "step": 1000,
+   "cmp": {
+    "0343|30": {
+     "ctl": 24.7,
+     "rot": 15.5,
+     "gap": 9.2,
+     "ratio": 0.628,
+     "half": false
+    },
+    "0343|45": {
+     "ctl": 27.0,
+     "rot": 15.1,
+     "gap": 11.9,
+     "ratio": 0.559,
+     "half": false
+    },
+    "0211|30": {
+     "ctl": 29.1,
+     "rot": 20.8,
+     "gap": 8.3,
+     "ratio": 0.715,
+     "half": false
+    },
+    "0211|45": {
+     "ctl": 33.7,
+     "rot": 25.5,
+     "gap": 8.2,
+     "ratio": 0.757,
+     "half": false
+    }
+   },
+   "half": 0,
+   "lower": 4,
+   "g1": false,
+   "ge10": 1,
+   "g1_text": {
+    "0343": false,
+    "0211": false
+   },
+   "level": {
+    "0343": {
+     "ctl_W": 13.1,
+     "rot_W": 28.1,
+     "ctl_B": 3.5,
+     "rot_B": 7.5,
+     "ctl_auc": 0.534,
+     "rot_auc": 0.586
+    },
+    "0211": {
+     "ctl_W": 19.7,
+     "rot_W": 45.5,
+     "ctl_B": 3.2,
+     "rot_B": 11.1,
+     "ctl_auc": 0.779,
+     "rot_auc": 0.842
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "step": 2000,
+   "cmp": {
+    "0343|30": {
+     "ctl": 36.8,
+     "rot": 11.8,
+     "gap": 25.0,
+     "ratio": 0.321,
+     "half": true
+    },
+    "0343|45": {
+     "ctl": 35.1,
+     "rot": 13.2,
+     "gap": 21.9,
+     "ratio": 0.376,
+     "half": true
+    },
+    "0211|30": {
+     "ctl": 43.1,
+     "rot": 21.6,
+     "gap": 21.5,
+     "ratio": 0.501,
+     "half": false
+    },
+    "0211|45": {
+     "ctl": 45.9,
+     "rot": 22.8,
+     "gap": 23.1,
+     "ratio": 0.497,
+     "half": true
+    }
+   },
+   "half": 3,
+   "lower": 4,
+   "g1": true,
+   "ge10": 4,
+   "g1_text": {
+    "0343": true,
+    "0211": true
+   },
+   "level": {
+    "0343": {
+     "ctl_W": 20.5,
+     "rot_W": 24.5,
+     "ctl_B": 6.7,
+     "rot_B": 5.3,
+     "ctl_auc": 0.555,
+     "rot_auc": 0.574
+    },
+    "0211": {
+     "ctl_W": 30.3,
+     "rot_W": 39.0,
+     "ctl_B": 9.1,
+     "rot_B": 8.7,
+     "ctl_auc": 0.818,
+     "rot_auc": 0.754
+    }
+   }
+  },
+  {
+   "seed": 43,
+   "step": 3000,
+   "cmp": {
+    "0343|30": {
+     "ctl": 35.7,
+     "rot": 15.0,
+     "gap": 20.7,
+     "ratio": 0.42,
+     "half": true
+    },
+    "0343|45": {
+     "ctl": 34.1,
+     "rot": 15.4,
+     "gap": 18.7,
+     "ratio": 0.452,
+     "half": true
+    },
+    "0211|30": {
+     "ctl": 41.4,
+     "rot": 22.7,
+     "gap": 18.7,
+     "ratio": 0.548,
+     "half": false
+    },
+    "0211|45": {
+     "ctl": 43.6,
+     "rot": 25.2,
+     "gap": 18.4,
+     "ratio": 0.578,
+     "half": false
+    }
+   },
+   "half": 2,
+   "lower": 4,
+   "g1": true,
+   "ge10": 4,
+   "g1_text": {
+    "0343": true,
+    "0211": true
+   },
+   "level": {
+    "0343": {
+     "ctl_W": 19.8,
+     "rot_W": 27.9,
+     "ctl_B": 6.9,
+     "rot_B": 7.1,
+     "ctl_auc": 0.546,
+     "rot_auc": 0.586
+    },
+    "0211": {
+     "ctl_W": 29.4,
+     "rot_W": 40.9,
+     "ctl_B": 8.4,
+     "rot_B": 10.2,
+     "ctl_auc": 0.794,
+     "rot_auc": 0.775
+    }
+   }
+  }
+ ],
+ "summary": {
+  "pairs": 6,
+  "comparisons": 24,
+  "lower": 24,
+  "half": 7,
+  "gap_min": 1.0,
+  "gap_max": 25.0,
+  "ratio_min": 0.321,
+  "ratio_max": 0.973,
+  "g1_pairs": 2,
+  "final": {
+   "seeds": [
+    42,
+    43
+   ],
+   "comparisons": 8,
+   "lower": 8,
+   "half": 4,
+   "gap_min": 13.0,
+   "gap_max": 20.7,
+   "ratio_min": 0.42,
+   "ratio_max": 0.641,
+   "g1": 1,
+   "spread_ctl": 5.199999999999996,
+   "spread_rot": 1.8000000000000007
+  }
+ }
+}
