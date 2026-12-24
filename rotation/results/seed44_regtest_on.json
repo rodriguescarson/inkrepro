@@ -1,0 +1,1 @@
+{"p": "1.0", "n": 60, "iou_min": 0.996, "iou_mean": 0.999, "cover_min": 0.828, "cover_mean": 0.887, "share_turned": 0.9, "axis_offset_untouched": 10.26, "transforms": ["SpatialTransform", "MirrorTransform", "RandomTransform"], "file": "/tmp/fl/villa/vesuvius/src/vesuvius/ink_detection/data/augmentations.py"}

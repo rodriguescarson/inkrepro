@@ -59,10 +59,10 @@ if mode != 'probe': arms.append(dict(key='base', base_only=True, gpu=0))
 if mode == 'main' and opt.get('--seed43', '1') == '1':
     m43 = next(x for x in b1['models'] if x['key'] == 's43'); arms.append(dict(key='b43', base_only=True, gpu=0, name=m43['ckpt'], url=m43['files'][0]['url']))
 if opt.get('--rep'):                                                       # second fine-tune seed of both arms + the earlier checkpoints of the first run (attached kernel)
-    src, sd = opt['--rep'], int(opt.get('--rep-seed', 43))
-    arms = [dict(key='ctlb', any_angle=0, gpu=0, seed=sd), dict(key='rotb', any_angle=p, gpu=1, seed=sd)]
+    src, sd = opt['--rep'], int(opt.get('--rep-seed', 43)); kc, kr = opt.get('--rep-keys', 'ctlb,rotb').split(',')   # --rep-keys ctlc,rotc --rep-from rotb,ctlb: third seed + the second seed's earlier checkpoints
+    arms = [dict(key=kc, any_angle=0, gpu=0, seed=sd), dict(key=kr, any_angle=p, gpu=1, seed=sd)]
     for st in [int(x) for x in opt.get('--rep-steps', '2000,1000').split(',') if x]:
-        for k in ('rot', 'ctl'): arms.append(dict(key=f"{k}s{st:05d}", base_only=True, gpu=0, glob=f"/kaggle/input/**/ckpt/{k}_ckpt_{st:06d}.pth"))
+        for k in opt.get('--rep-from', 'rot,ctl').split(','): arms.append(dict(key=f"{k}s{st:05d}", base_only=True, gpu=0, glob=f"/kaggle/input/**/ckpt/{k}_ckpt_{st:06d}.pth"))
 if opt.get('--only'):                                                      # read-only run of other public checkpoints: key,file-name,url[;key,file-name,url]
     arms = [dict(key=k, base_only=True, gpu=i % 2, name=n, url=u) for i, (k, n, u) in enumerate(x.split(',') for x in opt['--only'].split(';'))]
 steps = [int(x) for x in opt['--steps'].split(',')] if opt.get('--steps') else [N]
@@ -71,7 +71,7 @@ cfg = dict(villa_commit=b1['villa_commit'], probe=mode == 'probe', mode=mode, bu
            train=dict(num_iterations=N, batch_size=int(opt.get('--batch', D['batch'])), lr_mult=float(opt.get('--lr-mult', 0.2)), warmup_steps=D['warm'],
                       save_every=int(opt.get('--save-every', D['save'])), workers=2, mixed_precision=D['prec'], timeout_min=D['tmo'], log_every=D['log'], seed=42),
            infer=dict(steps=steps, overlap=0.0 if mode == 'probe' else 0.5, batch=4 if mode == 'probe' else 16, reserve_min=D['reserve'], min_left_min=4),
-           pieces=pieces, kernel_sources=[f"carsonrodrigues/{opt['--rep']}"] if opt.get('--rep') else [])
+           pieces=pieces, kernel_sources=[f"carsonrodrigues/{x}" for x in opt['--rep'].split(',')] if opt.get('--rep') else [])
 fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
 with os.fdopen(fd, 'w') as f: json.dump(cfg, f, indent=1)
 print(f"mode {mode}: model {m['key']}, {len(segments)} segments ({sum(s['bytes'] for s in segments) / 1e9:.1f} GB of surface volume, {sum(s['objects'] for s in segments)} objects), "

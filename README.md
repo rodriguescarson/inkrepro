@@ -20,12 +20,15 @@ command. Numbers, figures and the tool are in that folder.
 
 ## Also here: does training with any-angle turns fix the tilt misread?
 
-[`rotation/`](rotation/) tests the training-side fix for the tilt problem measured in `levelling/`. Two pairs of short
+[`rotation/`](rotation/) tests the training-side fix for the tilt problem measured in `levelling/`. Three pairs of short
 fine-tunes of `ink_9um` differ in one thing: 17 added lines that turn training patches by any angle up to 45 degrees.
 The rules for pass and fail were written down before any ink map was made. On tilted patches of two known texts the
-rotation arm calls ink on 12% to 24% of the blank side and its control on 34% to 44%, in all 8 comparisons over two
-seeds. The stricter bar I set ("half or less") is met on 5 of 8, so by my own rules it is a partial pass that does not
-fully repeat. Numbers, rules, limits and code are in that folder.
+rotation arm calls ink on 12% to 26% of the blank side and its control on 34% to 46%, in all 12 comparisons over three
+seeds. The stricter bar I set ("half or less") is met on 8 of 12: 3 of 4 with the first and third seeds and 2 of 4 with
+the second, which by my rule does not repeat the first. At the earlier checkpoints of the same runs my level check
+fails in 4 of 6 pairs; it holds at the last step with all three seeds. The same change, ported to villa's current main
+and trained twice, lowers the false ink under tilt in 8 of 8 comparisons and fails the level check with one seed of
+two. Numbers, rules, limits and code are in that folder.
 
 ## What it reports
 

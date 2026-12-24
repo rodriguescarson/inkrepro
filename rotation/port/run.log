@@ -1,0 +1,109 @@
+[      9s] image: rc=0
+[      9s]    | Python 3.13.18
+[      9s]    | gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+[      9s]    | g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+[      9s]    | cmake version 3.31.10
+[      9s]    | 4
+[      9s]    | 2.11.0+cpu 2.1.3
+[     33s] apt: rc=0
+[     33s]    | W: Skipping acquire of configured file 'main/source/Sources' as repository 'https://r2u.stat.illinois.edu/ubuntu noble InRelease' does not seem to provide it (sources.list entry misspelt?)
+[     33s]    | 
+[     33s]    | /sbin/ldconfig.real: /usr/local/lib/libtbbmalloc.so.2 is not a symbolic link
+[     33s]    | 
+[     33s]    | /sbin/ldconfig.real: /usr/local/lib/libhwloc.so.15 is not a symbolic link
+[     43s] clone: rc=0
+[     43s]    | ecd2c46e6 lasagna: refuse local outputs that would overwrite the preprocess or integration inputs (#2899)
+[     43s]    | 17M	vc_reader
+[     43s]    | 28M	vesuvius
+[     48s] cmake_configure_only: rc=0
+[     48s]    | -- Detecting CXX compile features - done
+[     48s]    | -- Found nlohmann_json: /usr/share/cmake/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.11.3")
+[     48s]    | -- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+[     48s]    | -- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+[     48s]    | -- Found Threads: TRUE
+[     48s]    | CMake Warning (dev) at cmake/NativeTargets.cmake:3 (find_package):
+[     48s]    |   Policy CMP0167 is not set: The FindBoost module is removed.  Run "cmake
+[     48s]    |   --help-policy CMP0167" for policy details.  Use the cmake_policy command to
+[     48s]    |   set the policy and suppress this warning.
+[     48s]    | 
+[     48s]    | Call Stack (most recent call first):
+[     48s]    |   CMakeLists.txt:46 (include)
+[     48s]    | This warning is for project developers.  Use -Wno-dev to suppress it.
+[     48s]    | 
+[     48s]    | -- Found Boost: /usr/lib/x86_64-linux-gnu/cmake/Boost-1.83.0/BoostConfig.cmake (found version "1.83.0")
+[     48s]    | -- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found suitable version "8.5.0", minimum required is "7.65")
+[     48s]    | -- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3")
+[     48s]    | -- Found SQLite3: /usr/include (found suitable version "3.45.1", minimum required is "3.24")
+[     48s]    | -- Found PkgConfig: /usr/bin/pkg-config (found version "1.8.1")
+[     48s]    | -- Checking for module 'blosc'
+[     48s]    | --   Found blosc, version 1.21.5
+[     48s]    | -- Checking for module 'blosc2>=2.13'
+[     48s]    | --   Found blosc2, version 2.13.1
+[     48s]    | -- Checking for module 'libzstd'
+[     48s]    | --   Found libzstd, version 1.5.5
+[     48s]    | -- Checking for module 'liblz4'
+[     48s]    | --   Found liblz4, version 1.9.4
+[     48s]    | -- Found TIFF: /usr/lib/x86_64-linux-gnu/libtiff.so (found version "4.5.1")
+[     48s]    | -- Found PNG: /usr/lib/x86_64-linux-gnu/libpng.so (found version "1.6.43")
+[     48s]    | -- Found JPEG: /usr/lib/x86_64-linux-gnu/libjpeg.so (found version "80")
+[     48s]    | -- Found Python: /usr/local/bin/python (found suitable version "3.13.18", minimum required is "3.10") found components: Interpreter Development.Module
+[     48s]    | /usr/bin/python3: No module named nanobind
+[     48s]    | CMake Error at CMakeLists.txt:344 (execute_process):
+[     48s]    |   execute_process failed command indexes:
+[     48s]    | 
+[     48s]    |     1: "Child return code: 1"
+[     48s]    | 
+[     48s]    | 
+[     48s]    | 
+[     48s]    | -- Configuring incomplete, errors occurred!
+[    666s] build_default: rc=0
+[    666s]    | 579:  ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+[    666s]    | 586:  Could not determine CMake version via --version, got '' 'Traceback (most recent call last):\n  File "/usr/local/bin/cmake", line 4, in <module>\n    from cmake import cmake\nModuleNotFoundError: No module named \'cmake\'\n'
+[    666s]    | 2725:  -- Found CURL: /usr/lib/x86_64-linux-gnu/libcurl.so (found suitable version "8.5.0", minimum required is "7.65")
+[    666s]    | 2727:  -- Found SQLite3: /usr/lib/x86_64-linux-gnu/libsqlite3.so (found suitable version "3.45.1", minimum required is "3.24")
+[    666s]    | 2740:  -- Found Python: /usr/bin/python3 (found suitable version "3.13.18", minimum required is "3.10") found components: Interpreter Development.Module
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/include/vc_reader/tifxyz.hpp
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/include/vc_reader/sampling.hpp
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/include/vc_reader/thinning.hpp
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/include/vc_reader/zarr.hpp
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/include/vc_reader/image_write.hpp
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/include/vc_reader/views.hpp
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/include/vc_reader/cuda.hpp
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/lib/cmake/vc_reader/vc_readerTargets.cmake
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/lib/cmake/vc_reader/vc_readerTargets-release.cmake
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/lib/cmake/vc_reader/vc_readerConfig.cmake
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/vc_reader/_thinning.cpython-313-x86_64-linux-gnu.so
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/vc_reader/_views.cpython-313-x86_64-linux-gnu.so
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/vc_reader/_catalog.cpython-313-x86_64-linux-gnu.so
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/vc_reader/_transforms.cpython-313-x86_64-linux-gnu.so
+[    666s]    |   -- Installing: /tmp/tmp5cbj_1rt/wheel/platlib/vc_reader/_reader.cpython-313-x86_64-linux-gnu.so
+[    666s]    |   -- Set non-toolchain portion of runtime path of "/tmp/tmp5cbj_1rt/wheel/platlib/vc_reader/_reader.cpython-313-x86_64-linux-gnu.so" to "$ORIGIN/../lib"
+[    666s]    |   *** Making wheel...
+[    666s]    |   *** Created vc_reader-0.1.0-cp313-cp313-linux_x86_64.whl
+[    666s]    |   Building wheel for vc-reader (pyproject.toml): finished with status 'done'
+[    666s]    |   Created wheel for vc-reader: filename=vc_reader-0.1.0-cp313-cp313-linux_x86_64.whl size=8675890 sha256=f52d003114b6d777ffe26ca09a60ab1412984fcae530964193196eadd70a8772
+[    666s]    |   Stored in directory: /tmp/pip-ephem-wheel-cache-93609npb/wheels/9d/77/cf/d3f6e4d7c9ee27ef9030d043a91f8640858d312ce8cf93ed30
+[    666s]    | Successfully built vc-reader
+[    666s]    | Installing collected packages: vc-reader
+[    666s]    |   changing mode of /usr/local/bin/vc-reader to 755
+[    666s]    | Successfully installed vc-reader-0.1.0
+[    667s] import vc_reader.transforms: 0 askImage', 'MedialSurface', 'MedianFilter', 'Morphology', 'MotionBlur', 'MultiplicativeNoise', 'Normal', 'NormalField', 'Normalize', 'ObjectDropout', 'OneHot', 'OneOf', 'OrientedBlur', 'Param', 'Pipeline', 'PixelDistributionAdaptation', 'Plan', 'PlasmaBrightnessContrast', 'PlasmaShadow', 'Points', 'RandomBinaryOperator', 'RandomToneCurve', 'Regions', 'RemoveComponents', 'ReplaceLabel', 'RicianNoise', 'RidgeTrace', 'Ridges', 'RingingOvershoot', 'Rotate90', 'SaltAndPepper', 'ScalarField', 'Sharpen', 'SheetCompression', 'ShotNoise', 'SliceIllumination', 'Smear', 'StripGeometry', 'StripeMasking']
+ 
+[    667s] copy_before: rc=0
+[    667s] apply: rc=0
+[    667s]    | M vesuvius/docs/ink_detection.md
+[    667s]    |  M vesuvius/src/vesuvius/ink_detection/config.py
+[    667s]    |  M vesuvius/src/vesuvius/ink_detection/data/augmentations.py
+[    667s]    |  M vesuvius/tests/ink_detection/test_numerical_foundation.py
+[    667s]    |  4 files changed, 58 insertions(+), 3 deletions(-)
+[    667s] copy_after: rc=0
+[    687s] graph {"default": ["Rotate90", "Transpose", "BlankRectangle", "Smear", "SliceIllumination", "BrightnessGradient", "GaussianBlur", "GaussianNoise", "Sharpen", "OneOf", "BrightnessAdd", "LowResolution", "OneOf", "OneOf", "OneOf"], "any_angle": ["Affine", "Rotate90", "Transpose", "BlankRectangle", "Smear", "SliceIllumination", "BrightnessGradient", "GaussianBlur", "GaussianNoise", "Sharpen", "OneOf", "BrightnessAdd", "LowResolution", "OneOf", "OneOf", "OneOf"], "ok": true, "other_sizes_ok": true, "repr_first": "Affine(degrees=Uniform(-45.0, 45.0), rotation_axes='z', p=0.7)", "unknown_before": true}
+[    687s] unchanged {"seeds": 60, "identical": 60, "ok": true}
+[    687s] together {"seeds": 40, "turned": 29, "agree_min": 0.9997, "agree_mean": 0.9999, "kept_min": 0.829, "failing_seeds": [], "ok": true}
+[    687s] angles {"draws": 400, "turned": 291, "untouched": 109, "share_turned": 0.728, "level_reads": 0.0, "min": -44.2, "max": 44.55, "mean": -0.32, "abs_mean": 22.9, "abs_mean_if_uniform": 22.5, "quartiles": [-23.4, 0.5, 22.6], "abs_in_9_degree_bins": [58, 56, 54, 59, 64], "blob_distance_min": 60.0, "blob_distance_max": 60.0, "blob_distance_level": 60.0, "ks_statistic": 0.0339, "ks_p": 0.88, "z_slices_differ_max": 0.0, "ok": true}
+[    697s] pytest: rc=0
+[    697s]    | ..                                                                       [100%]
+[    697s]    | 2 passed, 25 deselected in 6.36s
+[    700s] config: rc=0
+[    700s]    | AugmentationConfig(preset='default_any_angle', rotation_axes=None, disabled=False)
+[    700s] DONE "pass"
